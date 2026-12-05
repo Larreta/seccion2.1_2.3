@@ -1,0 +1,1666 @@
+\documentclass[11pt]{article}
+\usepackage{fontspec}
+\setmainfont{DejaVuSans.ttf}[Path=fuentes/fonts/]
+\usepackage[spanish]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage{hyperref}
+\begin{document}
+\sloppy
+\emergencystretch=3em
+\title{Álgebra paso a paso: secciones 2.1, 2.2 y 2.3}
+\maketitle
+Tres ejercicios MATLAB requieren figuras originales para completar sus valores numéricos: 2.3 ML.3, ML.4(d) y ML.6. Los resultados generales y los ejemplos de reemplazo están identificados.
+
+\section*{2.1 / 1 · Codificación e inyectividad}
+Sea e: B³ → B⁴ la función e(b₁,\hspace{0pt}b₂,\hspace{0pt}b₃)=\hspace{0pt}(b₁,\hspace{0pt}b₂,\hspace{0pt}b₃,\hspace{0pt}b₁+\hspace{0pt}b₃),\hspace{0pt} con la última suma módulo 2. Todas las operaciones son binarias. (a) Determine si e es inyectiva; si no lo es,\hspace{0pt} dé dos entradas distintas con la misma salida. (b) Determine una matriz A que permita escribir e(b)=\hspace{0pt}Ab.
+
+\subsection*{Aritmética binaria}
+Se trabaja en F₂: 0+\hspace{0pt}0=\hspace{0pt}0,\hspace{0pt} 0+\hspace{0pt}1=\hspace{0pt}1,\hspace{0pt} 1+\hspace{0pt}1=\hspace{0pt}0. Toda suma se reduce módulo 2.
+
+\subsection*{Inciso (a)}
+Es inyectiva: la igualdad de las primeras tres coordenadas recupera exactamente b₁,\hspace{0pt}b₂,\hspace{0pt}b₃.
+
+\subsection*{Inciso (b): construir columnas}
+Las columnas son e(100),\hspace{0pt} e(010),\hspace{0pt} e(001). Por tanto A =\hspace{0pt} 
+\[\begin{bmatrix}1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \\ 1 & 0 & 1\end{bmatrix}\]
+.
+
+\subsection*{Comprobar el producto}
+Cada fila calcula una coordenada de salida: e(b)=\hspace{0pt}Ab mod 2. e(b₁b₂b₃)=\hspace{0pt}(b₁,\hspace{0pt}b₂,\hspace{0pt}b₃,\hspace{0pt}b₁+\hspace{0pt}b₃).
+
+\subsection*{Respuesta al ejercicio completo}
+La función es inyectiva: sus tres primeras coordenadas permiten recuperar la entrada. A=\hspace{0pt}[1,\hspace{0pt} 0,\hspace{0pt} 0; 0,\hspace{0pt} 1,\hspace{0pt} 0; 0,\hspace{0pt} 0,\hspace{0pt} 1; 1,\hspace{0pt} 0,\hspace{0pt} 1].
+\newpage
+
+\section*{2.1 / 2 · Codificación e inyectividad}
+Sea e: B³ → B⁴ la función e(b₁,\hspace{0pt}b₂,\hspace{0pt}b₃)=\hspace{0pt}(b₁,\hspace{0pt}b₂,\hspace{0pt}b₃,\hspace{0pt}0). Todas las operaciones son binarias. (a) Determine si e es inyectiva; si no lo es,\hspace{0pt} dé dos entradas distintas con la misma salida. (b) Determine una matriz A que permita escribir e(b)=\hspace{0pt}Ab.
+
+\subsection*{Aritmética binaria}
+Se trabaja en F₂: 0+\hspace{0pt}0=\hspace{0pt}0,\hspace{0pt} 0+\hspace{0pt}1=\hspace{0pt}1,\hspace{0pt} 1+\hspace{0pt}1=\hspace{0pt}0. Toda suma se reduce módulo 2.
+
+\subsection*{Inciso (a)}
+Es inyectiva: las tres primeras coordenadas conservan la entrada.
+
+\subsection*{Inciso (b): construir columnas}
+Las columnas son e(100),\hspace{0pt} e(010),\hspace{0pt} e(001). Por tanto A =\hspace{0pt} 
+\[\begin{bmatrix}1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \\ 0 & 0 & 0\end{bmatrix}\]
+.
+
+\subsection*{Comprobar el producto}
+Cada fila calcula una coordenada de salida: e(b)=\hspace{0pt}Ab mod 2. e(b₁b₂b₃)=\hspace{0pt}(b₁,\hspace{0pt}b₂,\hspace{0pt}b₃,\hspace{0pt}0).
+
+\subsection*{Respuesta al ejercicio completo}
+La función es inyectiva: sus tres primeras coordenadas permiten recuperar la entrada. A=\hspace{0pt}[1,\hspace{0pt} 0,\hspace{0pt} 0; 0,\hspace{0pt} 1,\hspace{0pt} 0; 0,\hspace{0pt} 0,\hspace{0pt} 1; 0,\hspace{0pt} 0,\hspace{0pt} 0].
+\newpage
+
+\section*{2.1 / 3 · Codificación e inyectividad}
+Sea e: B³ → B² la función e(b₁,\hspace{0pt}b₂,\hspace{0pt}b₃)=\hspace{0pt}(b₁,\hspace{0pt}b₂). Todas las operaciones son binarias. (a) Determine si e es inyectiva; si no lo es,\hspace{0pt} dé dos entradas distintas con la misma salida. (b) Determine una matriz A que permita escribir e(b)=\hspace{0pt}Ab.
+
+\subsection*{Aritmética binaria}
+Se trabaja en F₂: 0+\hspace{0pt}0=\hspace{0pt}0,\hspace{0pt} 0+\hspace{0pt}1=\hspace{0pt}1,\hspace{0pt} 1+\hspace{0pt}1=\hspace{0pt}0. Toda suma se reduce módulo 2.
+
+\subsection*{Inciso (a)}
+No es inyectiva: e(000)=\hspace{0pt}00=\hspace{0pt}e(001),\hspace{0pt} aunque 000≠001.
+
+\subsection*{Inciso (b): construir columnas}
+Las columnas son e(100),\hspace{0pt} e(010),\hspace{0pt} e(001). Por tanto A =\hspace{0pt} 
+\[\begin{bmatrix}1 & 0 & 0 \\ 0 & 1 & 0\end{bmatrix}\]
+.
+
+\subsection*{Comprobar el producto}
+Cada fila calcula una coordenada de salida: e(b)=\hspace{0pt}Ab mod 2. e(b₁b₂b₃)=\hspace{0pt}(b₁,\hspace{0pt}b₂).
+
+\subsection*{Respuesta al ejercicio completo}
+No es inyectiva: e(000)=\hspace{0pt}e(001)=\hspace{0pt}00. A=\hspace{0pt}[1,\hspace{0pt} 0,\hspace{0pt} 0; 0,\hspace{0pt} 1,\hspace{0pt} 0].
+\newpage
+
+\section*{2.1 / 4 · Una codificación no lineal}
+Sea e(b₁,\hspace{0pt}b₂)=\hspace{0pt}(b₁,\hspace{0pt}b₂,\hspace{0pt}b₁b₂),\hspace{0pt} con aritmética binaria. El texto anuncia B² → B⁴,\hspace{0pt} pero muestra sólo tres componentes. (a) Determine si la función explícita es inyectiva; si no lo es,\hspace{0pt} dé dos entradas distintas con igual salida. (b) Determine si existe una matriz A que represente esta función.
+
+\subsection*{Advertencia del enunciado}
+La captura dice B² → B⁴,\hspace{0pt} pero muestra sólo tres coordenadas. Se resuelve la función explícita B² → B³; para B⁴ falta especificar una cuarta coordenada.
+
+\subsection*{Inciso (a)}
+Es inyectiva: las primeras dos coordenadas recuperan la entrada. Tabla: 00→000; 01→010; 10→100; 11→111.
+
+\subsection*{Inciso (b): probar aditividad}
+e(10)+\hspace{0pt}e(01)=\hspace{0pt}100+\hspace{0pt}010=\hspace{0pt}110,\hspace{0pt} pero e(10+\hspace{0pt}01)=\hspace{0pt}e(11)=\hspace{0pt}111.
+
+\subsection*{Conclusión}
+No existe una matriz A: toda transformación matricial es aditiva y esta función no lo es.
+
+\subsection*{Respuesta al ejercicio completo}
+La función explícita de tres coordenadas es inyectiva,\hspace{0pt} pero no lineal: e(10)+\hspace{0pt}e(01)=\hspace{0pt}110 ≠ e(11)=\hspace{0pt}111. No existe una matriz que la represente. El codominio B⁴ del enunciado es inconsistente con las tres coordenadas definidas.
+\newpage
+
+\section*{2.1 / 5 · Peso de palabras}
+Determine el peso de cada palabra. (a) 01110. (b) 10101. (c) 11000. (d) 00010.
+
+\subsection*{Regla}
+El peso w es el número de unos. La paridad es w mod 2. En el código de paridad par se detecta error si la suma de los bits recibidos es 1 módulo 2.
+
+\subsection*{Inciso (a)}
+01110: 0 +\hspace{0pt} 1 +\hspace{0pt} 1 +\hspace{0pt} 1 +\hspace{0pt} 0 =\hspace{0pt} 3. Peso =\hspace{0pt} 3.
+
+\subsection*{Inciso (b)}
+10101: 1 +\hspace{0pt} 0 +\hspace{0pt} 1 +\hspace{0pt} 0 +\hspace{0pt} 1 =\hspace{0pt} 3. Peso =\hspace{0pt} 3.
+
+\subsection*{Inciso (c)}
+11000: 1 +\hspace{0pt} 1 +\hspace{0pt} 0 +\hspace{0pt} 0 +\hspace{0pt} 0 =\hspace{0pt} 2. Peso =\hspace{0pt} 2.
+
+\subsection*{Inciso (d)}
+00010: 0 +\hspace{0pt} 0 +\hspace{0pt} 0 +\hspace{0pt} 1 +\hspace{0pt} 0 =\hspace{0pt} 1. Peso =\hspace{0pt} 1.
+
+\subsection*{Respuesta al ejercicio completo}
+01110: 3; 10101: 3; 11000: 2; 00010: 1.
+\newpage
+
+\section*{2.1 / 6 · Peso de palabras}
+Determine el peso de cada palabra. (a) 101. (b) 111. (c) 011. (d) 010.
+
+\subsection*{Regla}
+El peso w es el número de unos. La paridad es w mod 2. En el código de paridad par se detecta error si la suma de los bits recibidos es 1 módulo 2.
+
+\subsection*{Inciso (a)}
+101: 1 +\hspace{0pt} 0 +\hspace{0pt} 1 =\hspace{0pt} 2. Peso =\hspace{0pt} 2.
+
+\subsection*{Inciso (b)}
+111: 1 +\hspace{0pt} 1 +\hspace{0pt} 1 =\hspace{0pt} 3. Peso =\hspace{0pt} 3.
+
+\subsection*{Inciso (c)}
+011: 0 +\hspace{0pt} 1 +\hspace{0pt} 1 =\hspace{0pt} 2. Peso =\hspace{0pt} 2.
+
+\subsection*{Inciso (d)}
+010: 0 +\hspace{0pt} 1 +\hspace{0pt} 0 =\hspace{0pt} 1. Peso =\hspace{0pt} 1.
+
+\subsection*{Respuesta al ejercicio completo}
+101: 2; 111: 3; 011: 2; 010: 1.
+\newpage
+
+\section*{2.1 / 7 · Paridad binaria}
+Determine la paridad de cada palabra. (a) 1101. (b) 0011. (c) 0100. (d) 0000.
+
+\subsection*{Regla}
+El peso w es el número de unos. La paridad es w mod 2. En el código de paridad par se detecta error si la suma de los bits recibidos es 1 módulo 2.
+
+\subsection*{Inciso (a)}
+1101: 1 +\hspace{0pt} 1 +\hspace{0pt} 0 +\hspace{0pt} 1 =\hspace{0pt} 3. Paridad =\hspace{0pt} 1 (impar).
+
+\subsection*{Inciso (b)}
+0011: 0 +\hspace{0pt} 0 +\hspace{0pt} 1 +\hspace{0pt} 1 =\hspace{0pt} 2. Paridad =\hspace{0pt} 0 (par).
+
+\subsection*{Inciso (c)}
+0100: 0 +\hspace{0pt} 1 +\hspace{0pt} 0 +\hspace{0pt} 0 =\hspace{0pt} 1. Paridad =\hspace{0pt} 1 (impar).
+
+\subsection*{Inciso (d)}
+0000: 0 +\hspace{0pt} 0 +\hspace{0pt} 0 +\hspace{0pt} 0 =\hspace{0pt} 0. Paridad =\hspace{0pt} 0 (par).
+
+\subsection*{Respuesta al ejercicio completo}
+1101: 1; 0011: 0; 0100: 1; 0000: 0.
+\newpage
+
+\section*{2.1 / 8 · Paridad binaria}
+Determine la paridad de cada palabra. (a) 01101. (b) 00011. (c) 00010. (d) 11111.
+
+\subsection*{Regla}
+El peso w es el número de unos. La paridad es w mod 2. En el código de paridad par se detecta error si la suma de los bits recibidos es 1 módulo 2.
+
+\subsection*{Inciso (a)}
+01101: 0 +\hspace{0pt} 1 +\hspace{0pt} 1 +\hspace{0pt} 0 +\hspace{0pt} 1 =\hspace{0pt} 3. Paridad =\hspace{0pt} 1 (impar).
+
+\subsection*{Inciso (b)}
+00011: 0 +\hspace{0pt} 0 +\hspace{0pt} 0 +\hspace{0pt} 1 +\hspace{0pt} 1 =\hspace{0pt} 2. Paridad =\hspace{0pt} 0 (par).
+
+\subsection*{Inciso (c)}
+00010: 0 +\hspace{0pt} 0 +\hspace{0pt} 0 +\hspace{0pt} 1 +\hspace{0pt} 0 =\hspace{0pt} 1. Paridad =\hspace{0pt} 1 (impar).
+
+\subsection*{Inciso (d)}
+11111: 1 +\hspace{0pt} 1 +\hspace{0pt} 1 +\hspace{0pt} 1 +\hspace{0pt} 1 =\hspace{0pt} 5. Paridad =\hspace{0pt} 1 (impar).
+
+\subsection*{Respuesta al ejercicio completo}
+01101: 1; 00011: 0; 00010: 1; 11111: 1.
+\newpage
+
+\section*{2.1 / 9 · Detección de errores}
+Se utiliza un código de verificación de paridad par (4,\hspace{0pt}5). Determine si se detecta un error al recibir cada palabra. (a) 10100. (b) 01101. (c) 11110. (d) 10000.
+
+\subsection*{Regla}
+El peso w es el número de unos. La paridad es w mod 2. En el código de paridad par se detecta error si la suma de los bits recibidos es 1 módulo 2.
+
+\subsection*{Inciso (a)}
+10100: 1 +\hspace{0pt} 0 +\hspace{0pt} 1 +\hspace{0pt} 0 +\hspace{0pt} 0 =\hspace{0pt} 2. No se detecta error; esto no garantiza ausencia de errores.
+
+\subsection*{Inciso (b)}
+01101: 0 +\hspace{0pt} 1 +\hspace{0pt} 1 +\hspace{0pt} 0 +\hspace{0pt} 1 =\hspace{0pt} 3. Se detecta error.
+
+\subsection*{Inciso (c)}
+11110: 1 +\hspace{0pt} 1 +\hspace{0pt} 1 +\hspace{0pt} 1 +\hspace{0pt} 0 =\hspace{0pt} 4. No se detecta error; esto no garantiza ausencia de errores.
+
+\subsection*{Inciso (d)}
+10000: 1 +\hspace{0pt} 0 +\hspace{0pt} 0 +\hspace{0pt} 0 +\hspace{0pt} 0 =\hspace{0pt} 1. Se detecta error.
+
+\subsection*{Respuesta al ejercicio completo}
+10100: no se detecta error; 01101: se detecta error; 11110: no se detecta error; 10000: se detecta error.
+\newpage
+
+\section*{2.1 / 10 · Detección de errores}
+Se utiliza un código de verificación de paridad par (5,\hspace{0pt}6). Determine si se detecta un error al recibir cada palabra. (a) 001101. (b) 101110. (c) 110000. (d) 111010.
+
+\subsection*{Regla}
+El peso w es el número de unos. La paridad es w mod 2. En el código de paridad par se detecta error si la suma de los bits recibidos es 1 módulo 2.
+
+\subsection*{Inciso (a)}
+001101: 0 +\hspace{0pt} 0 +\hspace{0pt} 1 +\hspace{0pt} 1 +\hspace{0pt} 0 +\hspace{0pt} 1 =\hspace{0pt} 3. Se detecta error.
+
+\subsection*{Inciso (b)}
+101110: 1 +\hspace{0pt} 0 +\hspace{0pt} 1 +\hspace{0pt} 1 +\hspace{0pt} 1 +\hspace{0pt} 0 =\hspace{0pt} 4. No se detecta error; esto no garantiza ausencia de errores.
+
+\subsection*{Inciso (c)}
+110000: 1 +\hspace{0pt} 1 +\hspace{0pt} 0 +\hspace{0pt} 0 +\hspace{0pt} 0 +\hspace{0pt} 0 =\hspace{0pt} 2. No se detecta error; esto no garantiza ausencia de errores.
+
+\subsection*{Inciso (d)}
+111010: 1 +\hspace{0pt} 1 +\hspace{0pt} 1 +\hspace{0pt} 0 +\hspace{0pt} 1 +\hspace{0pt} 0 =\hspace{0pt} 4. No se detecta error; esto no garantiza ausencia de errores.
+
+\subsection*{Respuesta al ejercicio completo}
+001101: se detecta error; 101110: no se detecta error; 110000: no se detecta error; 111010: no se detecta error.
+\newpage
+
+\section*{2.1 / 11 · Código de paridad (2,\hspace{0pt}3)}
+(a) Determine todas las palabras código del código de verificación de paridad par (2,\hspace{0pt}3). (b) Determine si se detecta un error al recibir: (i) 011; (ii) 111; (iii) 010; (iv) 001.
+
+\subsection*{Inciso (a): bit de control}
+e(b₁,\hspace{0pt}b₂)=\hspace{0pt}(b₁,\hspace{0pt}b₂,\hspace{0pt}b₁+\hspace{0pt}b₂ mod 2).
+
+\subsection*{Enumerar entradas}
+00→000; 01→011; 10→101; 11→110. C=\hspace{0pt}\{000,\hspace{0pt}011,\hspace{0pt}101,\hspace{0pt}110\}.
+
+\subsection*{Inciso (b)}
+011: peso 2,\hspace{0pt} no se detecta error. 111: peso 3,\hspace{0pt} sí. 010: peso 1,\hspace{0pt} sí. 001: peso 1,\hspace{0pt} sí.
+
+\subsection*{Alcance}
+La paridad detecta un número impar de bits alterados; puede dejar pasar un número par.
+
+\subsection*{Respuesta al ejercicio completo}
+C=\hspace{0pt}\{000,\hspace{0pt}011,\hspace{0pt}101,\hspace{0pt}110\}. Para 011 no se detecta error; para 111,\hspace{0pt} 010 y 001 sí se detecta error.
+\newpage
+
+\section*{2.1 / T.1 · Contar palabras por peso}
+Contar palabras de B\textasciicircum{}2 de cada peso.
+
+\subsection*{Elegir posiciones}
+Una palabra de peso k se determina escogiendo k de las n posiciones para colocar los unos. Por tanto hay C(n,\hspace{0pt}k)=\hspace{0pt}n!/[k!(n−k)!] palabras.
+
+\subsection*{Enumeración}
+peso 0: 00 (1); peso 1: 01,\hspace{0pt} 10 (2); peso 2: 11 (1)
+
+\subsection*{Comprobación}
+La suma de cantidades es 2\textasciicircum{}2=\hspace{0pt}4,\hspace{0pt} el total de palabras.
+
+\subsection*{Respuesta al ejercicio completo}
+La suma de cantidades es 2\textasciicircum{}2=\hspace{0pt}4,\hspace{0pt} el total de palabras.
+\newpage
+
+\section*{2.1 / T.2 · Contar palabras por peso}
+Contar palabras de B\textasciicircum{}3 de cada peso.
+
+\subsection*{Elegir posiciones}
+Una palabra de peso k se determina escogiendo k de las n posiciones para colocar los unos. Por tanto hay C(n,\hspace{0pt}k)=\hspace{0pt}n!/[k!(n−k)!] palabras.
+
+\subsection*{Enumeración}
+peso 0: 000 (1); peso 1: 001,\hspace{0pt} 010,\hspace{0pt} 100 (3); peso 2: 011,\hspace{0pt} 101,\hspace{0pt} 110 (3); peso 3: 111 (1)
+
+\subsection*{Comprobación}
+La suma de cantidades es 2\textasciicircum{}3=\hspace{0pt}8,\hspace{0pt} el total de palabras.
+
+\subsection*{Respuesta al ejercicio completo}
+La suma de cantidades es 2\textasciicircum{}3=\hspace{0pt}8,\hspace{0pt} el total de palabras.
+\newpage
+
+\section*{2.1 / T.3 · Conteo general}
+Contar palabras de peso uno y dos en Bⁿ.
+
+\subsection*{Peso uno}
+Elegimos una sola posición: C(n,\hspace{0pt}1)=\hspace{0pt}n.
+
+\subsection*{Peso dos}
+Elegimos dos posiciones sin importar el orden: C(n,\hspace{0pt}2)=\hspace{0pt}n(n−1)/2. Para n<2 el número es cero.
+
+\subsection*{Demostración}
+Los pares ordenados de posiciones distintas son n(n−1). Cada palabra se cuenta dos veces,\hspace{0pt} por eso dividimos entre 2.
+
+\subsection*{Respuesta al ejercicio completo}
+Los pares ordenados de posiciones distintas son n(n−1). Cada palabra se cuenta dos veces,\hspace{0pt} por eso dividimos entre 2.
+\newpage
+
+\section*{2.1 / T.4 · Linealidad de dos códigos}
+Demostrar que el código del ejemplo 4 y el del ejercicio 11 son lineales.
+
+\subsection*{Criterio}
+Sobre F₂,\hspace{0pt} suma y resta coinciden. Basta que C contenga el cero y sea cerrado bajo suma; los escalares posibles son 0 y 1.
+
+\subsection*{Inciso (a): repetición}
+El ejemplo 4 codifica 0→000 y 1→111. C=\hspace{0pt}\{000,\hspace{0pt}111\}. Sumas: 000+\hspace{0pt}000=\hspace{0pt}000; 000+\hspace{0pt}111=\hspace{0pt}111; 111+\hspace{0pt}111=\hspace{0pt}000. Todas están en C.
+
+\subsection*{Inciso (b): paridad}
+C=\hspace{0pt}\{000,\hspace{0pt}011,\hspace{0pt}101,\hspace{0pt}110\}. Si u,\hspace{0pt}v tienen paridad cero,\hspace{0pt} p(u+\hspace{0pt}v)=\hspace{0pt}p(u)+\hspace{0pt}p(v)=\hspace{0pt}0+\hspace{0pt}0=\hspace{0pt}0 mod 2. Por tanto u+\hspace{0pt}v∈C.
+
+\subsection*{Comprobación explícita}
+011+\hspace{0pt}101=\hspace{0pt}110; 011+\hspace{0pt}110=\hspace{0pt}101; 101+\hspace{0pt}110=\hspace{0pt}011; cada palabra sumada consigo misma da 000. Los dos códigos son lineales.
+
+\subsection*{Respuesta al ejercicio completo}
+011+\hspace{0pt}101=\hspace{0pt}110; 011+\hspace{0pt}110=\hspace{0pt}101; 101+\hspace{0pt}110=\hspace{0pt}011; cada palabra sumada consigo misma da 000. Los dos códigos son lineales.
+\newpage
+
+\section*{2.1 / ML.1 · Generador de código (4,\hspace{0pt}5)}
+Construya las palabras del código de verificación de paridad (4,\hspace{0pt}5). (a) Genere una matriz M cuyas columnas sean los 16 vectores de B⁴; el libro propone bingen(0,\hspace{0pt}15,\hspace{0pt}4). (b) Use s=\hspace{0pt}sum(M) para calcular los pesos de las columnas. (c) Construya el vector binario w de paridades. (d) Forme C=\hspace{0pt}[M;w]. El código descargable incluye una alternativa a bingen con funciones estándar.
+
+\subsection*{Inciso (a)}
+M contiene las 16 palabras de 0000 a 1111 como columnas. dec2bin reemplaza bingen sin depender del paquete del libro.
+
+\subsection*{Inciso (b)}
+s=\hspace{0pt}sum(M,\hspace{0pt}1)=\hspace{0pt}[0,\hspace{0pt}1,\hspace{0pt}1,\hspace{0pt}2,\hspace{0pt}1,\hspace{0pt}2,\hspace{0pt}2,\hspace{0pt}3,\hspace{0pt}1,\hspace{0pt}2,\hspace{0pt}2,\hspace{0pt}3,\hspace{0pt}2,\hspace{0pt}3,\hspace{0pt}3,\hspace{0pt}4].
+
+\subsection*{Inciso (c)}
+w=\hspace{0pt}mod(s,\hspace{0pt}2)=\hspace{0pt}[0,\hspace{0pt}1,\hspace{0pt}1,\hspace{0pt}0,\hspace{0pt}1,\hspace{0pt}0,\hspace{0pt}0,\hspace{0pt}1,\hspace{0pt}1,\hspace{0pt}0,\hspace{0pt}0,\hspace{0pt}1,\hspace{0pt}0,\hspace{0pt}1,\hspace{0pt}1,\hspace{0pt}0].
+
+\subsection*{Inciso (d)}
+C=\hspace{0pt}[M;w] tiene dimensión 5×16. Cada columna tiene paridad par. Palabras: 00000,\hspace{0pt} 00011,\hspace{0pt} 00101,\hspace{0pt} 00110,\hspace{0pt} 01001,\hspace{0pt} 01010,\hspace{0pt} 01100,\hspace{0pt} 01111,\hspace{0pt} 10001,\hspace{0pt} 10010,\hspace{0pt} 10100,\hspace{0pt} 10111,\hspace{0pt} 11000,\hspace{0pt} 11011,\hspace{0pt} 11101,\hspace{0pt} 11110
+
+\subsection*{Respuesta al ejercicio completo}
+C=\hspace{0pt}[M;w] tiene dimensión 5×16. Cada columna tiene paridad par. Palabras: 00000,\hspace{0pt} 00011,\hspace{0pt} 00101,\hspace{0pt} 00110,\hspace{0pt} 01001,\hspace{0pt} 01010,\hspace{0pt} 01100,\hspace{0pt} 01111,\hspace{0pt} 10001,\hspace{0pt} 10010,\hspace{0pt} 10100,\hspace{0pt} 10111,\hspace{0pt} 11000,\hspace{0pt} 11011,\hspace{0pt} 11101,\hspace{0pt} 11110
+\newpage
+
+\section*{2.2 / 1 · Dibujar dos digráficas}
+En cada inciso (a) y (b),\hspace{0pt} trazar la digráfica determinada por la matriz dada.
+
+\subsection*{Convención y matriz}
+La fila es el origen y la columna el destino: aᵢⱼ=\hspace{0pt}1 indica Pᵢ → Pⱼ. A =\hspace{0pt} 
+\[\begin{bmatrix}0 & 1 & 0 & 0 & 0 \\ 0 & 0 & 1 & 1 & 0 \\ 1 & 0 & 0 & 1 & 1 \\ 1 & 1 & 0 & 0 & 1 \\ 1 & 0 & 1 & 1 & 0\end{bmatrix}\]
+
+
+\subsection*{Leer cada fila}
+P1 → P2; P2 → P3; P2 → P4; P3 → P1; P3 → P4; P3 → P5; P4 → P1; P4 → P2; P4 → P5; P5 → P1; P5 → P3; P5 → P4
+
+\subsection*{Grados}
+Salidas (sumas por fila): [1,\hspace{0pt} 2,\hspace{0pt} 3,\hspace{0pt} 3,\hspace{0pt} 3]. Entradas (sumas por columna): [3,\hspace{0pt} 2,\hspace{0pt} 2,\hspace{0pt} 3,\hspace{0pt} 2].
+
+\subsection*{Inciso (b)}
+A =\hspace{0pt} 
+\[\begin{bmatrix}0 & 1 & 1 & 1 \\ 1 & 0 & 0 & 1 \\ 1 & 1 & 0 & 0 \\ 0 & 1 & 0 & 0\end{bmatrix}\]
+
+
+\subsection*{Aristas del inciso (b)}
+P1→P2; P1→P3; P1→P4; P2→P1; P2→P4; P3→P1; P3→P2; P4→P2.
+
+\subsection*{Respuesta al ejercicio completo}
+(a): A=\hspace{0pt}[0,\hspace{0pt} 1,\hspace{0pt} 0,\hspace{0pt} 0,\hspace{0pt} 0; 0,\hspace{0pt} 0,\hspace{0pt} 1,\hspace{0pt} 1,\hspace{0pt} 0; 1,\hspace{0pt} 0,\hspace{0pt} 0,\hspace{0pt} 1,\hspace{0pt} 1; 1,\hspace{0pt} 1,\hspace{0pt} 0,\hspace{0pt} 0,\hspace{0pt} 1; 1,\hspace{0pt} 0,\hspace{0pt} 1,\hspace{0pt} 1,\hspace{0pt} 0]. (b): A=\hspace{0pt}[0,\hspace{0pt} 1,\hspace{0pt} 1,\hspace{0pt} 1; 1,\hspace{0pt} 0,\hspace{0pt} 0,\hspace{0pt} 1; 1,\hspace{0pt} 1,\hspace{0pt} 0,\hspace{0pt} 0; 0,\hspace{0pt} 1,\hspace{0pt} 0,\hspace{0pt} 0].
+\newpage
+
+\section*{2.2 / 2 · De flechas a matrices}
+Escribir las matrices de adyacencia de las digráficas (a) y (b) de la imagen. Se conserva el orden P₁,\hspace{0pt}…,\hspace{0pt}Pₙ.
+
+\subsection*{Convención y matriz}
+La fila es el origen y la columna el destino: aᵢⱼ=\hspace{0pt}1 indica Pᵢ → Pⱼ. A =\hspace{0pt} 
+\[\begin{bmatrix}0 & 1 & 0 & 0 & 0 \\ 1 & 0 & 1 & 0 & 1 \\ 1 & 0 & 0 & 1 & 0 \\ 0 & 1 & 0 & 0 & 0 \\ 0 & 0 & 0 & 1 & 0\end{bmatrix}\]
+
+
+\subsection*{Leer cada fila}
+P1 → P2; P2 → P1; P2 → P3; P2 → P5; P3 → P1; P3 → P4; P4 → P2; P5 → P4
+
+\subsection*{Grados}
+Salidas (sumas por fila): [1,\hspace{0pt} 3,\hspace{0pt} 2,\hspace{0pt} 1,\hspace{0pt} 1]. Entradas (sumas por columna): [2,\hspace{0pt} 2,\hspace{0pt} 1,\hspace{0pt} 2,\hspace{0pt} 1].
+
+\subsection*{Inciso (b): leer flechas}
+Arcos: P1→P2,\hspace{0pt} P1→P3,\hspace{0pt} P2→P1,\hspace{0pt} P2→P4,\hspace{0pt} P3→P2,\hspace{0pt} P4→P3,\hspace{0pt} P4→P5,\hspace{0pt} P4→P6,\hspace{0pt} P5→P3,\hspace{0pt} P5→P6,\hspace{0pt} P6→P1.
+
+\subsection*{Matriz (b)}
+
+\[\begin{bmatrix}0 & 1 & 1 & 0 & 0 & 0 \\ 1 & 0 & 0 & 1 & 0 & 0 \\ 0 & 1 & 0 & 0 & 0 & 0 \\ 0 & 0 & 1 & 0 & 1 & 1 \\ 0 & 0 & 1 & 0 & 0 & 1 \\ 1 & 0 & 0 & 0 & 0 & 0\end{bmatrix}\]
+
+
+\subsection*{Respuesta al ejercicio completo}
+(a): A=\hspace{0pt}[0,\hspace{0pt} 1,\hspace{0pt} 0,\hspace{0pt} 0,\hspace{0pt} 0; 1,\hspace{0pt} 0,\hspace{0pt} 1,\hspace{0pt} 0,\hspace{0pt} 1; 1,\hspace{0pt} 0,\hspace{0pt} 0,\hspace{0pt} 1,\hspace{0pt} 0; 0,\hspace{0pt} 1,\hspace{0pt} 0,\hspace{0pt} 0,\hspace{0pt} 0; 0,\hspace{0pt} 0,\hspace{0pt} 0,\hspace{0pt} 1,\hspace{0pt} 0]. (b): A=\hspace{0pt}[0,\hspace{0pt} 1,\hspace{0pt} 1,\hspace{0pt} 0,\hspace{0pt} 0,\hspace{0pt} 0; 1,\hspace{0pt} 0,\hspace{0pt} 0,\hspace{0pt} 1,\hspace{0pt} 0,\hspace{0pt} 0; 0,\hspace{0pt} 1,\hspace{0pt} 0,\hspace{0pt} 0,\hspace{0pt} 0,\hspace{0pt} 0; 0,\hspace{0pt} 0,\hspace{0pt} 1,\hspace{0pt} 0,\hspace{0pt} 1,\hspace{0pt} 1; 0,\hspace{0pt} 0,\hspace{0pt} 1,\hspace{0pt} 0,\hspace{0pt} 0,\hspace{0pt} 1; 1,\hspace{0pt} 0,\hspace{0pt} 0,\hspace{0pt} 0,\hspace{0pt} 0,\hspace{0pt} 0].
+\newpage
+
+\section*{2.2 / 3 · Interacciones en la estación}
+Cinco personas P₁,\hspace{0pt}…,\hspace{0pt}P₅ operan una estación climatológica. P₁ se lleva bien con P₂,\hspace{0pt} P₃ y P₄; P₂ con P₁ y P₅; P₃ con P₁,\hspace{0pt} P₂ y P₄; P₄ con P₂,\hspace{0pt} P₃ y P₅; P₅ con P₄. Trace la digráfica que describe estas relaciones y escriba su matriz de adyacencia.
+
+\subsection*{Convención y matriz}
+La fila es el origen y la columna el destino: aᵢⱼ=\hspace{0pt}1 indica Pᵢ → Pⱼ. A =\hspace{0pt} 
+\[\begin{bmatrix}0 & 1 & 1 & 1 & 0 \\ 1 & 0 & 0 & 0 & 1 \\ 1 & 1 & 0 & 1 & 0 \\ 0 & 1 & 1 & 0 & 1 \\ 0 & 0 & 0 & 1 & 0\end{bmatrix}\]
+
+
+\subsection*{Leer cada fila}
+P1 → P2; P1 → P3; P1 → P4; P2 → P1; P2 → P5; P3 → P1; P3 → P2; P3 → P4; P4 → P2; P4 → P3; P4 → P5; P5 → P4
+
+\subsection*{Grados}
+Salidas (sumas por fila): [3,\hspace{0pt} 2,\hspace{0pt} 3,\hspace{0pt} 3,\hspace{0pt} 1]. Entradas (sumas por columna): [2,\hspace{0pt} 3,\hspace{0pt} 2,\hspace{0pt} 3,\hspace{0pt} 2].
+
+\subsection*{Respuesta al ejercicio completo}
+Matriz de adyacencia: [0,\hspace{0pt} 1,\hspace{0pt} 1,\hspace{0pt} 1,\hspace{0pt} 0; 1,\hspace{0pt} 0,\hspace{0pt} 0,\hspace{0pt} 0,\hspace{0pt} 1; 1,\hspace{0pt} 1,\hspace{0pt} 0,\hspace{0pt} 1,\hspace{0pt} 0; 0,\hspace{0pt} 1,\hspace{0pt} 1,\hspace{0pt} 0,\hspace{0pt} 1; 0,\hspace{0pt} 0,\hspace{0pt} 0,\hspace{0pt} 1,\hspace{0pt} 0]. La fila representa el origen y la columna,\hspace{0pt} el destino.
+\newpage
+
+\section*{2.2 / 4 · Gráficas de dominancia}
+Decidir si las matrices (a) y (b) representan una gráfica de dominancia.
+
+\subsection*{Criterio}
+No hay bucles y entre cada par distinto debe existir exactamente una dirección: A+\hspace{0pt}Aᵀ=\hspace{0pt}J−I.
+
+\subsection*{Inciso (a)}
+A=\hspace{0pt}
+\[\begin{bmatrix}0 & 1 & 1 & 0 \\ 0 & 0 & 1 & 1 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 1 & 0\end{bmatrix}\]
+. La diagonal es cero y cada par tiene exactamente una dirección. Sí es de dominancia.
+
+\subsection*{Inciso (b)}
+A=\hspace{0pt}
+\[\begin{bmatrix}0 & 0 & 1 & 0 & 0 \\ 1 & 0 & 1 & 0 & 1 \\ 0 & 0 & 0 & 0 & 1 \\ 1 & 1 & 1 & 0 & 1 \\ 1 & 0 & 0 & 0 & 0\end{bmatrix}\]
+. La diagonal es cero. Para los diez pares distintos,\hspace{0pt} las sumas aᵢⱼ+\hspace{0pt}aⱼᵢ son todas 1: A+\hspace{0pt}Aᵀ=\hspace{0pt}J−I. Sí es de dominancia. Ambas matrices cumplen el criterio.
+
+\subsection*{Respuesta al ejercicio completo}
+Ambas matrices,\hspace{0pt} (a) y (b),\hspace{0pt} representan digráficas de dominancia: A+\hspace{0pt}Aᵀ=\hspace{0pt}J−I.
+\newpage
+
+\section*{2.2 / 5 · Red de influencia}
+Carter influye en Smith y Gordon. Gordon influye en Jones. Smith recibe influencia de Peters. Russell recibe influencia de Carter,\hspace{0pt} Smith y Gordon. Peters recibe influencia de Russell. Jones influye en Carter y Russell. Smith influye en Jones. Carter recibe influencia de Peters. Peters influye en Jones y Gordon. (a) ¿Quién influye sobre más personas? (b) ¿Quién es influido por más personas?
+
+\subsection*{Convención y matriz}
+La fila es el origen y la columna el destino: aᵢⱼ=\hspace{0pt}1 indica Pᵢ → Pⱼ. A =\hspace{0pt} 
+\[\begin{bmatrix}0 & 1 & 1 & 0 & 0 & 1 \\ 0 & 0 & 0 & 1 & 0 & 1 \\ 0 & 0 & 0 & 1 & 0 & 1 \\ 1 & 0 & 0 & 0 & 0 & 1 \\ 1 & 1 & 1 & 1 & 0 & 0 \\ 0 & 0 & 0 & 0 & 1 & 0\end{bmatrix}\]
+
+
+\subsection*{Leer cada fila}
+P1 → P2; P1 → P3; P1 → P6; P2 → P4; P2 → P6; P3 → P4; P3 → P6; P4 → P1; P4 → P6; P5 → P1; P5 → P2; P5 → P3; P5 → P4; P6 → P5
+
+\subsection*{Grados}
+Salidas (sumas por fila): [3,\hspace{0pt} 2,\hspace{0pt} 2,\hspace{0pt} 2,\hspace{0pt} 4,\hspace{0pt} 1]. Entradas (sumas por columna): [2,\hspace{0pt} 2,\hspace{0pt} 2,\hspace{0pt} 3,\hspace{0pt} 1,\hspace{0pt} 4].
+
+\subsection*{Identificar personas}
+Orden: Carter,\hspace{0pt} Smith,\hspace{0pt} Gordon,\hspace{0pt} Jones,\hspace{0pt} Peters,\hspace{0pt} Russell.
+
+\subsection*{Inciso (a)}
+Máxima suma de fila: Peters influye directamente en 4 personas.
+
+\subsection*{Inciso (b)}
+Máxima suma de columna: Russell recibe influencia de 4 personas.
+
+\subsection*{Respuesta al ejercicio completo}
+(a) Peters influye directamente en 4 personas. (b) Russell recibe influencia directa de 4 personas.
+\newpage
+
+\section*{2.2 / 6 · Accesos e intermediarios}
+(a) ¿De cuántas formas P₂ tiene acceso a P₁ por medio de un individuo? (b) ¿Cuál es el número mínimo de personas intermedias por las cuales P₂ tiene acceso a sí misma?
+
+\subsection*{Convención y matriz}
+La fila es el origen y la columna el destino: aᵢⱼ=\hspace{0pt}1 indica Pᵢ → Pⱼ. A =\hspace{0pt} 
+\[\begin{bmatrix}0 & 1 & 1 & 1 & 1 \\ 0 & 0 & 0 & 1 & 1 \\ 0 & 1 & 0 & 1 & 0 \\ 0 & 0 & 0 & 0 & 1 \\ 1 & 0 & 1 & 0 & 0\end{bmatrix}\]
+
+
+\subsection*{Leer cada fila}
+P1 → P2; P1 → P3; P1 → P4; P1 → P5; P2 → P4; P2 → P5; P3 → P2; P3 → P4; P4 → P5; P5 → P1; P5 → P3
+
+\subsection*{Grados}
+Salidas (sumas por fila): [4,\hspace{0pt} 2,\hspace{0pt} 2,\hspace{0pt} 1,\hspace{0pt} 2]. Entradas (sumas por columna): [1,\hspace{0pt} 2,\hspace{0pt} 2,\hspace{0pt} 3,\hspace{0pt} 3].
+
+\subsection*{Multiplicación de la entrada solicitada}
+(A²)₂₁ =\hspace{0pt} 0·0 +\hspace{0pt} 0·0 +\hspace{0pt} 0·0 +\hspace{0pt} 1·0 +\hspace{0pt} 1·1 =\hspace{0pt} 1. Cada término representa un posible intermediario; sólo P₅ contribuye.
+
+\subsection*{Inciso (a): un intermediario}
+Un intermediario equivale a dos etapas. (A²)₂₁=\hspace{0pt}1. La única ruta es P₂→P₅→P₁.
+
+\subsection*{Inciso (b)}
+(A)₂₂=\hspace{0pt}0; (A²)₂₂=\hspace{0pt}0; (A³)₂₂=\hspace{0pt}2. La vuelta mínima requiere 3 etapas y 2 personas intermedias: P₂→P₅→P₁→P₂ o P₂→P₅→P₃→P₂.
+
+\subsection*{Respuesta al ejercicio completo}
+(a) 1 forma por medio de un intermediario: P₂→P₅→P₁. (b) Mínimo 2 personas intermedias,\hspace{0pt} equivalentes a 3 etapas.
+\newpage
+
+\section*{2.2 / 7 · Influencia en varias etapas}
+P₁ influye en P₂,\hspace{0pt} P₄ y P₅; P₂ en P₃ y P₄; P₃ en P₁ y P₄; P₄ en P₅; P₅ en P₂ y P₃. (a) ¿Puede P₄ influir en P₁ en dos etapas como máximo? (b) ¿De cuántas formas influye P₁ en P₄ en exactamente tres etapas? (c) ¿De cuántas formas en una,\hspace{0pt} dos o tres etapas?
+
+\subsection*{Convención y matriz}
+La fila es el origen y la columna el destino: aᵢⱼ=\hspace{0pt}1 indica Pᵢ → Pⱼ. A =\hspace{0pt} 
+\[\begin{bmatrix}0 & 1 & 0 & 1 & 1 \\ 0 & 0 & 1 & 1 & 0 \\ 1 & 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 0 & 1 \\ 0 & 1 & 1 & 0 & 0\end{bmatrix}\]
+
+
+\subsection*{Leer cada fila}
+P1 → P2; P1 → P4; P1 → P5; P2 → P3; P2 → P4; P3 → P1; P3 → P4; P4 → P5; P5 → P2; P5 → P3
+
+\subsection*{Grados}
+Salidas (sumas por fila): [3,\hspace{0pt} 2,\hspace{0pt} 2,\hspace{0pt} 1,\hspace{0pt} 2]. Entradas (sumas por columna): [1,\hspace{0pt} 2,\hspace{0pt} 2,\hspace{0pt} 3,\hspace{0pt} 2].
+
+\subsection*{Inciso (a)}
+(A+\hspace{0pt}A²)₄₁=\hspace{0pt}0: no,\hspace{0pt} P₄ no llega a P₁ en dos etapas como máximo.
+
+\subsection*{Inciso (b)}
+A²=\hspace{0pt}
+\[\begin{bmatrix}0 & 1 & 2 & 1 & 1 \\ 1 & 0 & 0 & 1 & 1 \\ 0 & 1 & 0 & 1 & 2 \\ 0 & 1 & 1 & 0 & 0 \\ 1 & 0 & 1 & 2 & 0\end{bmatrix}\]
+; A³=\hspace{0pt}
+\[\begin{bmatrix}2 & 1 & 2 & 3 & 1 \\ 0 & 2 & 1 & 1 & 2 \\ 0 & 2 & 3 & 1 & 1 \\ 1 & 0 & 1 & 2 & 0 \\ 1 & 1 & 0 & 2 & 3\end{bmatrix}\]
+. (A³)₁₄=\hspace{0pt}3 formas en exactamente tres etapas.
+
+\subsection*{Fila por columna para tres etapas}
+(A³)₁₄ =\hspace{0pt} (0)(1) +\hspace{0pt} (1)(1) +\hspace{0pt} (2)(1) +\hspace{0pt} (1)(0) +\hspace{0pt} (1)(0) =\hspace{0pt} 3. Se usa la fila 1 de A² y la columna 4 de A.
+
+\subsection*{Inciso (c)}
+A₁₄=\hspace{0pt}1,\hspace{0pt} (A²)₁₄=\hspace{0pt}1,\hspace{0pt} (A³)₁₄=\hspace{0pt}3. Total=\hspace{0pt}5.
+
+\subsection*{Respuesta al ejercicio completo}
+(a) No. (b) 3 recorridos de exactamente tres etapas. (c) 1+\hspace{0pt}1+\hspace{0pt}3=\hspace{0pt}5 recorridos de una,\hspace{0pt} dos o tres etapas.
+\newpage
+
+\section*{2.2 / 8 · Encontrar clanes}
+Encontrar un clan,\hspace{0pt} si lo hay,\hspace{0pt} para la digráfica de la matriz dada.
+
+\subsection*{Convención y matriz}
+La fila es el origen y la columna el destino: aᵢⱼ=\hspace{0pt}1 indica Pᵢ → Pⱼ. A =\hspace{0pt} 
+\[\begin{bmatrix}0 & 0 & 0 & 0 & 0 \\ 1 & 0 & 1 & 1 & 1 \\ 0 & 1 & 0 & 1 & 0 \\ 1 & 1 & 1 & 0 & 0 \\ 0 & 0 & 1 & 1 & 0\end{bmatrix}\]
+
+
+\subsection*{Leer cada fila}
+P2 → P1; P2 → P3; P2 → P4; P2 → P5; P3 → P2; P3 → P4; P4 → P1; P4 → P2; P4 → P3; P5 → P3; P5 → P4
+
+\subsection*{Grados}
+Salidas (sumas por fila): [0,\hspace{0pt} 4,\hspace{0pt} 2,\hspace{0pt} 3,\hspace{0pt} 2]. Entradas (sumas por columna): [2,\hspace{0pt} 2,\hspace{0pt} 3,\hspace{0pt} 3,\hspace{0pt} 1].
+
+\subsection*{Relaciones recíprocas}
+S=\hspace{0pt}A ⊙ Aᵀ =\hspace{0pt} 
+\[\begin{bmatrix}0 & 0 & 0 & 0 & 0 \\ 0 & 0 & 1 & 1 & 0 \\ 0 & 1 & 0 & 1 & 0 \\ 0 & 1 & 1 & 0 & 0 \\ 0 & 0 & 0 & 0 & 0\end{bmatrix}\]
+. Sólo se conservan aristas en ambos sentidos.
+
+\subsection*{Detectar candidatos}
+S³ =\hspace{0pt} 
+\[\begin{bmatrix}0 & 0 & 0 & 0 & 0 \\ 0 & 2 & 3 & 3 & 0 \\ 0 & 3 & 2 & 3 & 0 \\ 0 & 3 & 3 & 2 & 0 \\ 0 & 0 & 0 & 0 & 0\end{bmatrix}\]
+. Diagonal: [0,\hspace{0pt} 2,\hspace{0pt} 2,\hspace{0pt} 2,\hspace{0pt} 0]. Una entrada positiva señala pertenencia a algún clan.
+
+\subsection*{Multiplicar antes de concluir}
+S²=\hspace{0pt}
+\[\begin{bmatrix}0 & 0 & 0 & 0 & 0 \\ 0 & 2 & 1 & 1 & 0 \\ 0 & 1 & 2 & 1 & 0 \\ 0 & 1 & 1 & 2 & 0 \\ 0 & 0 & 0 & 0 & 0\end{bmatrix}\]
+. Para cada diagonal (S³)ᵢᵢ se multiplica la fila i de S² por la columna i de S: i=\hspace{0pt}1: (0)(0) +\hspace{0pt} (0)(0) +\hspace{0pt} (0)(0) +\hspace{0pt} (0)(0) +\hspace{0pt} (0)(0) =\hspace{0pt} 0; i=\hspace{0pt}2: (0)(0) +\hspace{0pt} (2)(0) +\hspace{0pt} (1)(1) +\hspace{0pt} (1)(1) +\hspace{0pt} (0)(0) =\hspace{0pt} 2; i=\hspace{0pt}3: (0)(0) +\hspace{0pt} (1)(1) +\hspace{0pt} (2)(0) +\hspace{0pt} (1)(1) +\hspace{0pt} (0)(0) =\hspace{0pt} 2; i=\hspace{0pt}4: (0)(0) +\hspace{0pt} (1)(1) +\hspace{0pt} (1)(1) +\hspace{0pt} (2)(0) +\hspace{0pt} (0)(0) =\hspace{0pt} 2; i=\hspace{0pt}5: (0)(0) +\hspace{0pt} (0)(0) +\hspace{0pt} (0)(0) +\hspace{0pt} (0)(0) +\hspace{0pt} (0)(0) =\hspace{0pt} 0.
+
+\subsection*{Comprobar maximalidad}
+Un clan contiene al menos 3 vértices,\hspace{0pt} todos relacionados en ambos sentidos,\hspace{0pt} y no puede ampliarse. Clanes: \{P2,\hspace{0pt} P3,\hspace{0pt} P4\}.
+
+\subsection*{Respuesta al ejercicio completo}
+Clanes maximales: \{P2,\hspace{0pt} P3,\hspace{0pt} P4\}.
+\newpage
+
+\section*{2.2 / 9 · Encontrar clanes}
+Encontrar un clan,\hspace{0pt} si lo hay,\hspace{0pt} para la digráfica de la matriz dada.
+
+\subsection*{Convención y matriz}
+La fila es el origen y la columna el destino: aᵢⱼ=\hspace{0pt}1 indica Pᵢ → Pⱼ. A =\hspace{0pt} 
+\[\begin{bmatrix}0 & 1 & 1 & 0 & 1 & 1 \\ 1 & 0 & 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 1 & 0 & 0 \\ 1 & 0 & 0 & 0 & 1 & 1 \\ 1 & 0 & 1 & 1 & 0 & 1 \\ 1 & 0 & 1 & 1 & 1 & 0\end{bmatrix}\]
+
+
+\subsection*{Leer cada fila}
+P1 → P2; P1 → P3; P1 → P5; P1 → P6; P2 → P1; P3 → P4; P4 → P1; P4 → P5; P4 → P6; P5 → P1; P5 → P3; P5 → P4; P5 → P6; P6 → P1; P6 → P3; P6 → P4; P6 → P5
+
+\subsection*{Grados}
+Salidas (sumas por fila): [4,\hspace{0pt} 1,\hspace{0pt} 1,\hspace{0pt} 3,\hspace{0pt} 4,\hspace{0pt} 4]. Entradas (sumas por columna): [4,\hspace{0pt} 1,\hspace{0pt} 3,\hspace{0pt} 3,\hspace{0pt} 3,\hspace{0pt} 3].
+
+\subsection*{Relaciones recíprocas}
+S=\hspace{0pt}A ⊙ Aᵀ =\hspace{0pt} 
+\[\begin{bmatrix}0 & 1 & 0 & 0 & 1 & 1 \\ 1 & 0 & 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 & 1 & 1 \\ 1 & 0 & 0 & 1 & 0 & 1 \\ 1 & 0 & 0 & 1 & 1 & 0\end{bmatrix}\]
+. Sólo se conservan aristas en ambos sentidos.
+
+\subsection*{Detectar candidatos}
+S³ =\hspace{0pt} 
+\[\begin{bmatrix}2 & 3 & 0 & 2 & 6 & 6 \\ 3 & 0 & 0 & 2 & 1 & 1 \\ 0 & 0 & 0 & 0 & 0 & 0 \\ 2 & 2 & 0 & 2 & 5 & 5 \\ 6 & 1 & 0 & 5 & 4 & 5 \\ 6 & 1 & 0 & 5 & 5 & 4\end{bmatrix}\]
+. Diagonal: [2,\hspace{0pt} 0,\hspace{0pt} 0,\hspace{0pt} 2,\hspace{0pt} 4,\hspace{0pt} 4]. Una entrada positiva señala pertenencia a algún clan.
+
+\subsection*{Multiplicar antes de concluir}
+S²=\hspace{0pt}
+\[\begin{bmatrix}3 & 0 & 0 & 2 & 1 & 1 \\ 0 & 1 & 0 & 0 & 1 & 1 \\ 0 & 0 & 0 & 0 & 0 & 0 \\ 2 & 0 & 0 & 2 & 1 & 1 \\ 1 & 1 & 0 & 1 & 3 & 2 \\ 1 & 1 & 0 & 1 & 2 & 3\end{bmatrix}\]
+. Para cada diagonal (S³)ᵢᵢ se multiplica la fila i de S² por la columna i de S: i=\hspace{0pt}1: (3)(0) +\hspace{0pt} (0)(1) +\hspace{0pt} (0)(0) +\hspace{0pt} (2)(0) +\hspace{0pt} (1)(1) +\hspace{0pt} (1)(1) =\hspace{0pt} 2; i=\hspace{0pt}2: (0)(1) +\hspace{0pt} (1)(0) +\hspace{0pt} (0)(0) +\hspace{0pt} (0)(0) +\hspace{0pt} (1)(0) +\hspace{0pt} (1)(0) =\hspace{0pt} 0; i=\hspace{0pt}3: (0)(0) +\hspace{0pt} (0)(0) +\hspace{0pt} (0)(0) +\hspace{0pt} (0)(0) +\hspace{0pt} (0)(0) +\hspace{0pt} (0)(0) =\hspace{0pt} 0; i=\hspace{0pt}4: (2)(0) +\hspace{0pt} (0)(0) +\hspace{0pt} (0)(0) +\hspace{0pt} (2)(0) +\hspace{0pt} (1)(1) +\hspace{0pt} (1)(1) =\hspace{0pt} 2; i=\hspace{0pt}5: (1)(1) +\hspace{0pt} (1)(0) +\hspace{0pt} (0)(0) +\hspace{0pt} (1)(1) +\hspace{0pt} (3)(0) +\hspace{0pt} (2)(1) =\hspace{0pt} 4; i=\hspace{0pt}6: (1)(1) +\hspace{0pt} (1)(0) +\hspace{0pt} (0)(0) +\hspace{0pt} (1)(1) +\hspace{0pt} (2)(1) +\hspace{0pt} (3)(0) =\hspace{0pt} 4.
+
+\subsection*{Comprobar maximalidad}
+Un clan contiene al menos 3 vértices,\hspace{0pt} todos relacionados en ambos sentidos,\hspace{0pt} y no puede ampliarse. Clanes: \{P1,\hspace{0pt} P5,\hspace{0pt} P6\}; \{P4,\hspace{0pt} P5,\hspace{0pt} P6\}.
+
+\subsection*{Respuesta al ejercicio completo}
+Clanes maximales: \{P1,\hspace{0pt} P5,\hspace{0pt} P6\}; \{P4,\hspace{0pt} P5,\hspace{0pt} P6\}.
+\newpage
+
+\section*{2.2 / 10 · Encontrar clanes}
+Encontrar un clan,\hspace{0pt} si lo hay,\hspace{0pt} para la digráfica de la matriz dada.
+
+\subsection*{Convención y matriz}
+La fila es el origen y la columna el destino: aᵢⱼ=\hspace{0pt}1 indica Pᵢ → Pⱼ. A =\hspace{0pt} 
+\[\begin{bmatrix}0 & 1 & 1 & 0 & 1 \\ 1 & 0 & 1 & 1 & 1 \\ 0 & 0 & 0 & 1 & 0 \\ 1 & 0 & 0 & 0 & 1 \\ 0 & 1 & 0 & 1 & 0\end{bmatrix}\]
+
+
+\subsection*{Leer cada fila}
+P1 → P2; P1 → P3; P1 → P5; P2 → P1; P2 → P3; P2 → P4; P2 → P5; P3 → P4; P4 → P1; P4 → P5; P5 → P2; P5 → P4
+
+\subsection*{Grados}
+Salidas (sumas por fila): [3,\hspace{0pt} 4,\hspace{0pt} 1,\hspace{0pt} 2,\hspace{0pt} 2]. Entradas (sumas por columna): [2,\hspace{0pt} 2,\hspace{0pt} 2,\hspace{0pt} 3,\hspace{0pt} 3].
+
+\subsection*{Relaciones recíprocas}
+S=\hspace{0pt}A ⊙ Aᵀ =\hspace{0pt} 
+\[\begin{bmatrix}0 & 1 & 0 & 0 & 0 \\ 1 & 0 & 0 & 0 & 1 \\ 0 & 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 & 1 \\ 0 & 1 & 0 & 1 & 0\end{bmatrix}\]
+. Sólo se conservan aristas en ambos sentidos.
+
+\subsection*{Detectar candidatos}
+S³ =\hspace{0pt} 
+\[\begin{bmatrix}0 & 2 & 0 & 1 & 0 \\ 2 & 0 & 0 & 0 & 3 \\ 0 & 0 & 0 & 0 & 0 \\ 1 & 0 & 0 & 0 & 2 \\ 0 & 3 & 0 & 2 & 0\end{bmatrix}\]
+. Diagonal: [0,\hspace{0pt} 0,\hspace{0pt} 0,\hspace{0pt} 0,\hspace{0pt} 0]. Una entrada positiva señala pertenencia a algún clan.
+
+\subsection*{Multiplicar antes de concluir}
+S²=\hspace{0pt}
+\[\begin{bmatrix}1 & 0 & 0 & 0 & 1 \\ 0 & 2 & 0 & 1 & 0 \\ 0 & 0 & 0 & 0 & 0 \\ 0 & 1 & 0 & 1 & 0 \\ 1 & 0 & 0 & 0 & 2\end{bmatrix}\]
+. Para cada diagonal (S³)ᵢᵢ se multiplica la fila i de S² por la columna i de S: i=\hspace{0pt}1: (1)(0) +\hspace{0pt} (0)(1) +\hspace{0pt} (0)(0) +\hspace{0pt} (0)(0) +\hspace{0pt} (1)(0) =\hspace{0pt} 0; i=\hspace{0pt}2: (0)(1) +\hspace{0pt} (2)(0) +\hspace{0pt} (0)(0) +\hspace{0pt} (1)(0) +\hspace{0pt} (0)(1) =\hspace{0pt} 0; i=\hspace{0pt}3: (0)(0) +\hspace{0pt} (0)(0) +\hspace{0pt} (0)(0) +\hspace{0pt} (0)(0) +\hspace{0pt} (0)(0) =\hspace{0pt} 0; i=\hspace{0pt}4: (0)(0) +\hspace{0pt} (1)(0) +\hspace{0pt} (0)(0) +\hspace{0pt} (1)(0) +\hspace{0pt} (0)(1) =\hspace{0pt} 0; i=\hspace{0pt}5: (1)(0) +\hspace{0pt} (0)(1) +\hspace{0pt} (0)(0) +\hspace{0pt} (0)(1) +\hspace{0pt} (2)(0) =\hspace{0pt} 0.
+
+\subsection*{Comprobar maximalidad}
+Un clan contiene al menos 3 vértices,\hspace{0pt} todos relacionados en ambos sentidos,\hspace{0pt} y no puede ampliarse. Clanes: ninguno.
+
+\subsection*{Respuesta al ejercicio completo}
+Clanes maximales: ninguno.
+\newpage
+
+\section*{2.2 / 11 · Comunicación de toda la red}
+(a) ¿P₃ puede enviar un mensaje a P₅ en dos etapas como máximo? (b) Hallar el mínimo número de etapas que permite acceso entre todas las personas distintas. (c) Hallar el mínimo incluyendo regreso a sí misma mediante un recorrido de longitud positiva.
+
+\subsection*{Convención y matriz}
+La fila es el origen y la columna el destino: aᵢⱼ=\hspace{0pt}1 indica Pᵢ → Pⱼ. A =\hspace{0pt} 
+\[\begin{bmatrix}0 & 1 & 0 & 0 & 0 \\ 0 & 0 & 1 & 0 & 1 \\ 0 & 0 & 0 & 1 & 0 \\ 1 & 1 & 0 & 0 & 0 \\ 0 & 0 & 1 & 1 & 0\end{bmatrix}\]
+
+
+\subsection*{Leer cada fila}
+P1 → P2; P2 → P3; P2 → P5; P3 → P4; P4 → P1; P4 → P2; P5 → P3; P5 → P4
+
+\subsection*{Grados}
+Salidas (sumas por fila): [1,\hspace{0pt} 2,\hspace{0pt} 1,\hspace{0pt} 2,\hspace{0pt} 2]. Entradas (sumas por columna): [1,\hspace{0pt} 2,\hspace{0pt} 2,\hspace{0pt} 2,\hspace{0pt} 1].
+
+\subsection*{Inciso (a)}
+(A+\hspace{0pt}A²)₃₅=\hspace{0pt}0. No puede enviar el mensaje en dos etapas como máximo.
+
+\subsection*{Acumular accesos}
+R₂=\hspace{0pt}
+\[\begin{bmatrix}0 & 1 & 1 & 0 & 1 \\ 0 & 0 & 2 & 2 & 1 \\ 1 & 1 & 0 & 1 & 0 \\ 1 & 2 & 1 & 0 & 1 \\ 1 & 1 & 1 & 2 & 0\end{bmatrix}\]
+; R₃=\hspace{0pt}
+\[\begin{bmatrix}0 & 1 & 2 & 2 & 1 \\ 2 & 2 & 2 & 3 & 1 \\ 1 & 2 & 1 & 1 & 1 \\ 1 & 2 & 3 & 2 & 2 \\ 2 & 3 & 2 & 2 & 1\end{bmatrix}\]
+; R₄=\hspace{0pt}
+\[\begin{bmatrix}2 & 3 & 2 & 3 & 1 \\ 3 & 5 & 4 & 3 & 3 \\ 1 & 2 & 3 & 3 & 2 \\ 3 & 4 & 4 & 5 & 2 \\ 2 & 4 & 5 & 4 & 3\end{bmatrix}\]
+
+
+\subsection*{Incisos (b) y (c)}
+Para todos los pares distintos se necesitan como máximo 3 etapas. Incluyendo acceso a sí mismo mediante recorrido de longitud positiva: 4 etapas. Aquí se permite hasta k etapas; no se exige exactamente k.
+
+\subsection*{Respuesta al ejercicio completo}
+(a) No: P₃ no llega a P₅ en dos etapas como máximo. (b) 3 etapas para personas distintas. (c) 4 etapas incluyendo regreso al origen.
+\newpage
+
+\section*{2.2 / 12 · Conexión fuerte}
+Decidir si las digráficas de las matrices (a) y (b) son fuertemente conexas.
+
+\subsection*{Convención y matriz}
+La fila es el origen y la columna el destino: aᵢⱼ=\hspace{0pt}1 indica Pᵢ → Pⱼ. A =\hspace{0pt} 
+\[\begin{bmatrix}0 & 1 & 1 & 1 \\ 0 & 0 & 1 & 1 \\ 1 & 0 & 0 & 1 \\ 0 & 0 & 1 & 0\end{bmatrix}\]
+
+
+\subsection*{Leer cada fila}
+P1 → P2; P1 → P3; P1 → P4; P2 → P3; P2 → P4; P3 → P1; P3 → P4; P4 → P3
+
+\subsection*{Grados}
+Salidas (sumas por fila): [3,\hspace{0pt} 2,\hspace{0pt} 2,\hspace{0pt} 1]. Entradas (sumas por columna): [1,\hspace{0pt} 1,\hspace{0pt} 3,\hspace{0pt} 3].
+
+\subsection*{Acumular accesos}
+R=\hspace{0pt}A+\hspace{0pt}A²+\hspace{0pt}…+\hspace{0pt}Aⁿ⁻¹ =\hspace{0pt} 
+\[\begin{bmatrix}3 & 2 & 6 & 6 \\ 2 & 1 & 4 & 4 \\ 3 & 1 & 4 & 5 \\ 1 & 1 & 3 & 2\end{bmatrix}\]
+
+
+\subsection*{Verificar pares distintos}
+Sí es fuertemente conexa: todos los pares distintos son alcanzables. Para pares distintos bastan n−1 etapas; la vuelta al mismo vértice puede necesitar n etapas.
+
+\subsection*{Inciso (b): matriz}
+
+\[\begin{bmatrix}0 & 1 & 0 & 0 & 0 \\ 0 & 0 & 1 & 0 & 0 \\ 1 & 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 & 1 \\ 0 & 0 & 1 & 1 & 0\end{bmatrix}\]
+
+
+\subsection*{Acumular accesos (b)}
+R=\hspace{0pt}A+\hspace{0pt}A²+\hspace{0pt}…+\hspace{0pt}Aⁿ⁻¹ =\hspace{0pt} 
+\[\begin{bmatrix}1 & 2 & 1 & 0 & 0 \\ 1 & 1 & 2 & 0 & 0 \\ 2 & 1 & 1 & 0 & 0 \\ 1 & 1 & 2 & 2 & 2 \\ 2 & 1 & 3 & 2 & 2\end{bmatrix}\]
+
+
+\subsection*{Verificar pares distintos (b)}
+No es fuertemente conexa. No hay acceso en: P1 → P4,\hspace{0pt} P1 → P5,\hspace{0pt} P2 → P4,\hspace{0pt} P2 → P5,\hspace{0pt} P3 → P4,\hspace{0pt} P3 → P5. Para pares distintos bastan n−1 etapas; la vuelta al mismo vértice puede necesitar n etapas.
+
+\subsection*{Respuesta al ejercicio completo}
+(a): sí es fuertemente conexa. (b): no es fuertemente conexa.
+\newpage
+
+\section*{2.2 / 13 · Conexión fuerte}
+Decidir si las digráficas de las matrices (a) y (b) son fuertemente conexas.
+
+\subsection*{Convención y matriz}
+La fila es el origen y la columna el destino: aᵢⱼ=\hspace{0pt}1 indica Pᵢ → Pⱼ. A =\hspace{0pt} 
+\[\begin{bmatrix}0 & 0 & 1 & 1 & 1 \\ 1 & 0 & 1 & 1 & 0 \\ 0 & 1 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 & 1 \\ 1 & 1 & 0 & 0 & 0\end{bmatrix}\]
+
+
+\subsection*{Leer cada fila}
+P1 → P3; P1 → P4; P1 → P5; P2 → P1; P2 → P3; P2 → P4; P3 → P2; P4 → P2; P4 → P5; P5 → P1; P5 → P2
+
+\subsection*{Grados}
+Salidas (sumas por fila): [3,\hspace{0pt} 3,\hspace{0pt} 1,\hspace{0pt} 2,\hspace{0pt} 2]. Entradas (sumas por columna): [2,\hspace{0pt} 3,\hspace{0pt} 2,\hspace{0pt} 2,\hspace{0pt} 2].
+
+\subsection*{Acumular accesos}
+R=\hspace{0pt}A+\hspace{0pt}A²+\hspace{0pt}…+\hspace{0pt}Aⁿ⁻¹ =\hspace{0pt} 
+\[\begin{bmatrix}7 & 13 & 10 & 10 & 11 \\ 10 & 11 & 12 & 12 & 9 \\ 5 & 7 & 4 & 4 & 3 \\ 8 & 13 & 7 & 7 & 8 \\ 11 & 11 & 9 & 9 & 6\end{bmatrix}\]
+
+
+\subsection*{Verificar pares distintos}
+Sí es fuertemente conexa: todos los pares distintos son alcanzables. Para pares distintos bastan n−1 etapas; la vuelta al mismo vértice puede necesitar n etapas.
+
+\subsection*{Inciso (b): matriz}
+
+\[\begin{bmatrix}0 & 0 & 0 & 0 & 1 \\ 0 & 0 & 1 & 1 & 0 \\ 0 & 1 & 0 & 0 & 1 \\ 1 & 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 1 & 0\end{bmatrix}\]
+
+
+\subsection*{Acumular accesos (b)}
+R=\hspace{0pt}A+\hspace{0pt}A²+\hspace{0pt}…+\hspace{0pt}Aⁿ⁻¹ =\hspace{0pt} 
+\[\begin{bmatrix}1 & 0 & 0 & 1 & 2 \\ 3 & 2 & 2 & 4 & 3 \\ 2 & 2 & 2 & 4 & 4 \\ 2 & 0 & 0 & 1 & 1 \\ 1 & 0 & 0 & 2 & 1\end{bmatrix}\]
+
+
+\subsection*{Verificar pares distintos (b)}
+No es fuertemente conexa. No hay acceso en: P1 → P2,\hspace{0pt} P1 → P3,\hspace{0pt} P4 → P2,\hspace{0pt} P4 → P3,\hspace{0pt} P5 → P2,\hspace{0pt} P5 → P3. Para pares distintos bastan n−1 etapas; la vuelta al mismo vértice puede necesitar n etapas.
+
+\subsection*{Respuesta al ejercicio completo}
+(a): sí es fuertemente conexa. (b): no es fuertemente conexa.
+\newpage
+
+\section*{2.2 / 14 · La pirámide humana}
+En una pirámide humana,\hspace{0pt} aᵢⱼ=\hspace{0pt}1 significa que Pᵢ soporta a Pⱼ. Debe haber una trayectoria de soporte entre cualesquiera dos personas distintas. ¿Quién puede retirarse sin que se pierda esta condición?
+
+\subsection*{Convención y matriz}
+La fila es el origen y la columna el destino: aᵢⱼ=\hspace{0pt}1 indica Pᵢ → Pⱼ. A =\hspace{0pt} 
+\[\begin{bmatrix}0 & 0 & 1 & 1 & 0 \\ 1 & 0 & 0 & 0 & 1 \\ 1 & 0 & 0 & 1 & 0 \\ 1 & 0 & 0 & 0 & 1 \\ 0 & 1 & 1 & 0 & 0\end{bmatrix}\]
+
+
+\subsection*{Leer cada fila}
+P1 → P3; P1 → P4; P2 → P1; P2 → P5; P3 → P1; P3 → P4; P4 → P1; P4 → P5; P5 → P2; P5 → P3
+
+\subsection*{Grados}
+Salidas (sumas por fila): [2,\hspace{0pt} 2,\hspace{0pt} 2,\hspace{0pt} 2,\hspace{0pt} 2]. Entradas (sumas por columna): [3,\hspace{0pt} 1,\hspace{0pt} 2,\hspace{0pt} 2,\hspace{0pt} 2].
+
+\subsection*{Criterio de retiro}
+Al retirar Pᵢ se eliminan su fila y su columna. La pirámide conserva el criterio del enunciado si los vértices restantes siguen fuertemente conexos.
+
+\subsection*{Retirar P1}
+Submatriz=\hspace{0pt}
+\[\begin{bmatrix}0 & 0 & 0 & 1 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \\ 1 & 1 & 0 & 0\end{bmatrix}\]
+; suma B+\hspace{0pt}B²+\hspace{0pt}B³=\hspace{0pt}
+\[\begin{bmatrix}1 & 1 & 1 & 2 \\ 1 & 1 & 1 & 1 \\ 1 & 1 & 1 & 2 \\ 2 & 2 & 1 & 2\end{bmatrix}\]
+. Conserva la conexión fuerte.
+
+\subsection*{Retirar P2}
+Submatriz=\hspace{0pt}
+\[\begin{bmatrix}0 & 1 & 1 & 0 \\ 1 & 0 & 1 & 0 \\ 1 & 0 & 0 & 1 \\ 0 & 1 & 0 & 0\end{bmatrix}\]
+; suma B+\hspace{0pt}B²+\hspace{0pt}B³=\hspace{0pt}
+\[\begin{bmatrix}3 & 4 & 4 & 2 \\ 4 & 3 & 4 & 2 \\ 4 & 2 & 3 & 2 \\ 2 & 2 & 2 & 1\end{bmatrix}\]
+. Conserva la conexión fuerte.
+
+\subsection*{Retirar P3}
+Submatriz=\hspace{0pt}
+\[\begin{bmatrix}0 & 0 & 1 & 0 \\ 1 & 0 & 0 & 1 \\ 1 & 0 & 0 & 1 \\ 0 & 1 & 0 & 0\end{bmatrix}\]
+; suma B+\hspace{0pt}B²+\hspace{0pt}B³=\hspace{0pt}
+\[\begin{bmatrix}1 & 1 & 2 & 1 \\ 3 & 1 & 1 & 3 \\ 3 & 1 & 1 & 3 \\ 1 & 2 & 1 & 1\end{bmatrix}\]
+. Conserva la conexión fuerte.
+
+\subsection*{Retirar P4}
+Submatriz=\hspace{0pt}
+\[\begin{bmatrix}0 & 0 & 1 & 0 \\ 1 & 0 & 0 & 1 \\ 1 & 0 & 0 & 0 \\ 0 & 1 & 1 & 0\end{bmatrix}\]
+; suma B+\hspace{0pt}B²+\hspace{0pt}B³=\hspace{0pt}
+\[\begin{bmatrix}1 & 0 & 2 & 0 \\ 4 & 1 & 2 & 2 \\ 2 & 0 & 1 & 0 \\ 2 & 2 & 4 & 1\end{bmatrix}\]
+. Pierde la conexión fuerte.
+
+\subsection*{Retirar P5}
+Submatriz=\hspace{0pt}
+\[\begin{bmatrix}0 & 0 & 1 & 1 \\ 1 & 0 & 0 & 0 \\ 1 & 0 & 0 & 1 \\ 1 & 0 & 0 & 0\end{bmatrix}\]
+; suma B+\hspace{0pt}B²+\hspace{0pt}B³=\hspace{0pt}
+\[\begin{bmatrix}3 & 0 & 3 & 4 \\ 3 & 0 & 1 & 2 \\ 4 & 0 & 2 & 4 \\ 3 & 0 & 1 & 2\end{bmatrix}\]
+. Pierde la conexión fuerte.
+
+\subsection*{Resultado}
+Pueden retirarse individualmente: P1,\hspace{0pt} P2,\hspace{0pt} P3. No se afirma que puedan retirarse todos a la vez.
+
+\subsection*{Respuesta al ejercicio completo}
+Pueden retirarse individualmente P1,\hspace{0pt} P2,\hspace{0pt} P3.
+\newpage
+
+\section*{2.2 / T.1 · Dominancia y arcos recíprocos}
+Demostrar que con Pᵢ→Pⱼ y Pⱼ→Pᵢ no hay gráfica de dominancia.
+
+\subsection*{Definición}
+En una gráfica de dominancia,\hspace{0pt} para cada par distinto existe exactamente una dirección.
+
+\subsection*{Contradicción}
+Si existen ambos arcos,\hspace{0pt} aᵢⱼ+\hspace{0pt}aⱼᵢ=\hspace{0pt}2. La condición de dominancia exige 1. La contradicción prueba la afirmación.
+
+\subsection*{Respuesta al ejercicio completo}
+Si existen ambos arcos,\hspace{0pt} aᵢⱼ+\hspace{0pt}aⱼᵢ=\hspace{0pt}2. La condición de dominancia exige 1. La contradicción prueba la afirmación.
+\newpage
+
+\section*{2.2 / T.2 · Demostrar el teorema 2.1}
+La entrada (i,\hspace{0pt}j) de Aʳ cuenta los recorridos de r etapas de Pᵢ a Pⱼ.
+
+\subsection*{Base r=\hspace{0pt}1}
+Por definición,\hspace{0pt} aᵢⱼ es el número de accesos directos (0 o 1).
+
+\subsection*{Hipótesis inductiva}
+Supongamos que (Aʳ)ᵢₖ cuenta los recorridos de r etapas hasta Pₖ.
+
+\subsection*{Paso r+\hspace{0pt}1}
+Todo recorrido de r+\hspace{0pt}1 etapas termina con un único arco Pₖ→Pⱼ. Para cada k hay (Aʳ)ᵢₖ·aₖⱼ posibilidades. Al sumar sobre k,\hspace{0pt} se obtiene Σₖ(Aʳ)ᵢₖaₖⱼ=\hspace{0pt}(Aʳ⁺¹)ᵢⱼ.
+
+\subsection*{Conclusión}
+Por inducción vale para todo entero r≥1. Se cuentan recorridos: pueden repetirse vértices o aristas.
+
+\subsection*{Respuesta al ejercicio completo}
+Por inducción vale para todo entero r≥1. Se cuentan recorridos: pueden repetirse vértices o aristas.
+\newpage
+
+\section*{2.2 / T.3 · Demostrar el teorema 2.2}
+Pᵢ pertenece a un clan si y sólo si (S³)ᵢᵢ>0,\hspace{0pt} con S=\hspace{0pt}A⊙Aᵀ.
+
+\subsection*{Expansión}
+(S³)ᵢᵢ=\hspace{0pt}ΣⱼΣₖ sᵢⱼsⱼₖsₖᵢ. Todos los términos son cero o uno.
+
+\subsection*{Dirección ⇒}
+Si Pᵢ está en un clan,\hspace{0pt} hay al menos otros dos vértices Pⱼ,\hspace{0pt}Pₖ,\hspace{0pt} y todos los pares tienen arcos recíprocos. El producto sᵢⱼsⱼₖsₖᵢ=\hspace{0pt}1; por tanto la suma es positiva.
+
+\subsection*{Dirección ⇐}
+Si la suma es positiva existe un término igual a 1. La diagonal de S es cero,\hspace{0pt} así que i,\hspace{0pt}j,\hspace{0pt}k son distintos. Forman un triángulo de relaciones recíprocas.
+
+\subsection*{Maximalidad}
+Como el conjunto de vértices es finito,\hspace{0pt} se amplía ese triángulo añadiendo vértices compatibles hasta que no sea posible añadir más. El conjunto maximal es un clan que contiene a Pᵢ.
+
+\subsection*{Respuesta al ejercicio completo}
+Como el conjunto de vértices es finito,\hspace{0pt} se amplía ese triángulo añadiendo vértices compatibles hasta que no sea posible añadir más. El conjunto maximal es un clan que contiene a Pᵢ.
+\newpage
+
+\section*{2.2 / ML.1 · Clanes con MATLAB}
+Analizar la digráfica descrita por A =\hspace{0pt} 
+\[\begin{bmatrix}0 & 0 & 0 & 0 & 0 \\ 1 & 0 & 1 & 1 & 1 \\ 0 & 1 & 0 & 1 & 0 \\ 1 & 1 & 1 & 0 & 0 \\ 0 & 0 & 1 & 1 & 0\end{bmatrix}\]
+.
+
+\subsection*{Convención y matriz}
+La fila es el origen y la columna el destino: aᵢⱼ=\hspace{0pt}1 indica Pᵢ → Pⱼ. A =\hspace{0pt} 
+\[\begin{bmatrix}0 & 0 & 0 & 0 & 0 \\ 1 & 0 & 1 & 1 & 1 \\ 0 & 1 & 0 & 1 & 0 \\ 1 & 1 & 1 & 0 & 0 \\ 0 & 0 & 1 & 1 & 0\end{bmatrix}\]
+
+
+\subsection*{Leer cada fila}
+P2 → P1; P2 → P3; P2 → P4; P2 → P5; P3 → P2; P3 → P4; P4 → P1; P4 → P2; P4 → P3; P5 → P3; P5 → P4
+
+\subsection*{Grados}
+Salidas (sumas por fila): [0,\hspace{0pt} 4,\hspace{0pt} 2,\hspace{0pt} 3,\hspace{0pt} 2]. Entradas (sumas por columna): [2,\hspace{0pt} 2,\hspace{0pt} 3,\hspace{0pt} 3,\hspace{0pt} 1].
+
+\subsection*{Relaciones recíprocas}
+S=\hspace{0pt}A ⊙ Aᵀ =\hspace{0pt} 
+\[\begin{bmatrix}0 & 0 & 0 & 0 & 0 \\ 0 & 0 & 1 & 1 & 0 \\ 0 & 1 & 0 & 1 & 0 \\ 0 & 1 & 1 & 0 & 0 \\ 0 & 0 & 0 & 0 & 0\end{bmatrix}\]
+. Sólo se conservan aristas en ambos sentidos.
+
+\subsection*{Detectar candidatos}
+S³ =\hspace{0pt} 
+\[\begin{bmatrix}0 & 0 & 0 & 0 & 0 \\ 0 & 2 & 3 & 3 & 0 \\ 0 & 3 & 2 & 3 & 0 \\ 0 & 3 & 3 & 2 & 0 \\ 0 & 0 & 0 & 0 & 0\end{bmatrix}\]
+. Diagonal: [0,\hspace{0pt} 2,\hspace{0pt} 2,\hspace{0pt} 2,\hspace{0pt} 0]. Una entrada positiva señala pertenencia a algún clan.
+
+\subsection*{Multiplicar antes de concluir}
+S²=\hspace{0pt}
+\[\begin{bmatrix}0 & 0 & 0 & 0 & 0 \\ 0 & 2 & 1 & 1 & 0 \\ 0 & 1 & 2 & 1 & 0 \\ 0 & 1 & 1 & 2 & 0 \\ 0 & 0 & 0 & 0 & 0\end{bmatrix}\]
+. Para cada diagonal (S³)ᵢᵢ se multiplica la fila i de S² por la columna i de S: i=\hspace{0pt}1: (0)(0) +\hspace{0pt} (0)(0) +\hspace{0pt} (0)(0) +\hspace{0pt} (0)(0) +\hspace{0pt} (0)(0) =\hspace{0pt} 0; i=\hspace{0pt}2: (0)(0) +\hspace{0pt} (2)(0) +\hspace{0pt} (1)(1) +\hspace{0pt} (1)(1) +\hspace{0pt} (0)(0) =\hspace{0pt} 2; i=\hspace{0pt}3: (0)(0) +\hspace{0pt} (1)(1) +\hspace{0pt} (2)(0) +\hspace{0pt} (1)(1) +\hspace{0pt} (0)(0) =\hspace{0pt} 2; i=\hspace{0pt}4: (0)(0) +\hspace{0pt} (1)(1) +\hspace{0pt} (1)(1) +\hspace{0pt} (2)(0) +\hspace{0pt} (0)(0) =\hspace{0pt} 2; i=\hspace{0pt}5: (0)(0) +\hspace{0pt} (0)(0) +\hspace{0pt} (0)(0) +\hspace{0pt} (0)(0) +\hspace{0pt} (0)(0) =\hspace{0pt} 0.
+
+\subsection*{Comprobar maximalidad}
+Un clan contiene al menos 3 vértices,\hspace{0pt} todos relacionados en ambos sentidos,\hspace{0pt} y no puede ampliarse. Clanes: \{P2,\hspace{0pt} P3,\hspace{0pt} P4\}.
+
+\subsection*{Respuesta al ejercicio completo}
+Clanes maximales: \{P2,\hspace{0pt} P3,\hspace{0pt} P4\}.
+\newpage
+
+\section*{2.2 / ML.2 · Clanes con MATLAB}
+Analizar la digráfica descrita por A =\hspace{0pt} 
+\[\begin{bmatrix}0 & 1 & 1 & 0 & 1 \\ 1 & 0 & 0 & 1 & 0 \\ 0 & 1 & 0 & 0 & 1 \\ 0 & 1 & 1 & 0 & 1 \\ 1 & 0 & 0 & 1 & 0\end{bmatrix}\]
+.
+
+\subsection*{Convención y matriz}
+La fila es el origen y la columna el destino: aᵢⱼ=\hspace{0pt}1 indica Pᵢ → Pⱼ. A =\hspace{0pt} 
+\[\begin{bmatrix}0 & 1 & 1 & 0 & 1 \\ 1 & 0 & 0 & 1 & 0 \\ 0 & 1 & 0 & 0 & 1 \\ 0 & 1 & 1 & 0 & 1 \\ 1 & 0 & 0 & 1 & 0\end{bmatrix}\]
+
+
+\subsection*{Leer cada fila}
+P1 → P2; P1 → P3; P1 → P5; P2 → P1; P2 → P4; P3 → P2; P3 → P5; P4 → P2; P4 → P3; P4 → P5; P5 → P1; P5 → P4
+
+\subsection*{Grados}
+Salidas (sumas por fila): [3,\hspace{0pt} 2,\hspace{0pt} 2,\hspace{0pt} 3,\hspace{0pt} 2]. Entradas (sumas por columna): [2,\hspace{0pt} 3,\hspace{0pt} 2,\hspace{0pt} 2,\hspace{0pt} 3].
+
+\subsection*{Relaciones recíprocas}
+S=\hspace{0pt}A ⊙ Aᵀ =\hspace{0pt} 
+\[\begin{bmatrix}0 & 1 & 0 & 0 & 1 \\ 1 & 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 & 1 \\ 1 & 0 & 0 & 1 & 0\end{bmatrix}\]
+. Sólo se conservan aristas en ambos sentidos.
+
+\subsection*{Detectar candidatos}
+S³ =\hspace{0pt} 
+\[\begin{bmatrix}0 & 4 & 0 & 0 & 4 \\ 4 & 0 & 0 & 4 & 0 \\ 0 & 0 & 0 & 0 & 0 \\ 0 & 4 & 0 & 0 & 4 \\ 4 & 0 & 0 & 4 & 0\end{bmatrix}\]
+. Diagonal: [0,\hspace{0pt} 0,\hspace{0pt} 0,\hspace{0pt} 0,\hspace{0pt} 0]. Una entrada positiva señala pertenencia a algún clan.
+
+\subsection*{Multiplicar antes de concluir}
+S²=\hspace{0pt}
+\[\begin{bmatrix}2 & 0 & 0 & 2 & 0 \\ 0 & 2 & 0 & 0 & 2 \\ 0 & 0 & 0 & 0 & 0 \\ 2 & 0 & 0 & 2 & 0 \\ 0 & 2 & 0 & 0 & 2\end{bmatrix}\]
+. Para cada diagonal (S³)ᵢᵢ se multiplica la fila i de S² por la columna i de S: i=\hspace{0pt}1: (2)(0) +\hspace{0pt} (0)(1) +\hspace{0pt} (0)(0) +\hspace{0pt} (2)(0) +\hspace{0pt} (0)(1) =\hspace{0pt} 0; i=\hspace{0pt}2: (0)(1) +\hspace{0pt} (2)(0) +\hspace{0pt} (0)(0) +\hspace{0pt} (0)(1) +\hspace{0pt} (2)(0) =\hspace{0pt} 0; i=\hspace{0pt}3: (0)(0) +\hspace{0pt} (0)(0) +\hspace{0pt} (0)(0) +\hspace{0pt} (0)(0) +\hspace{0pt} (0)(0) =\hspace{0pt} 0; i=\hspace{0pt}4: (2)(0) +\hspace{0pt} (0)(1) +\hspace{0pt} (0)(0) +\hspace{0pt} (2)(0) +\hspace{0pt} (0)(1) =\hspace{0pt} 0; i=\hspace{0pt}5: (0)(1) +\hspace{0pt} (2)(0) +\hspace{0pt} (0)(0) +\hspace{0pt} (0)(1) +\hspace{0pt} (2)(0) =\hspace{0pt} 0.
+
+\subsection*{Comprobar maximalidad}
+Un clan contiene al menos 3 vértices,\hspace{0pt} todos relacionados en ambos sentidos,\hspace{0pt} y no puede ampliarse. Clanes: ninguno.
+
+\subsection*{Respuesta al ejercicio completo}
+Clanes maximales: ninguno.
+\newpage
+
+\section*{2.2 / ML.3 · Conexión fuerte con MATLAB}
+Analizar la digráfica descrita por A =\hspace{0pt} 
+\[\begin{bmatrix}0 & 0 & 1 & 1 & 1 \\ 1 & 0 & 1 & 1 & 0 \\ 0 & 1 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 & 1 \\ 1 & 1 & 0 & 0 & 0\end{bmatrix}\]
+.
+
+\subsection*{Convención y matriz}
+La fila es el origen y la columna el destino: aᵢⱼ=\hspace{0pt}1 indica Pᵢ → Pⱼ. A =\hspace{0pt} 
+\[\begin{bmatrix}0 & 0 & 1 & 1 & 1 \\ 1 & 0 & 1 & 1 & 0 \\ 0 & 1 & 0 & 0 & 0 \\ 0 & 1 & 0 & 0 & 1 \\ 1 & 1 & 0 & 0 & 0\end{bmatrix}\]
+
+
+\subsection*{Leer cada fila}
+P1 → P3; P1 → P4; P1 → P5; P2 → P1; P2 → P3; P2 → P4; P3 → P2; P4 → P2; P4 → P5; P5 → P1; P5 → P2
+
+\subsection*{Grados}
+Salidas (sumas por fila): [3,\hspace{0pt} 3,\hspace{0pt} 1,\hspace{0pt} 2,\hspace{0pt} 2]. Entradas (sumas por columna): [2,\hspace{0pt} 3,\hspace{0pt} 2,\hspace{0pt} 2,\hspace{0pt} 2].
+
+\subsection*{Acumular accesos}
+R=\hspace{0pt}A+\hspace{0pt}A²+\hspace{0pt}…+\hspace{0pt}Aⁿ⁻¹ =\hspace{0pt} 
+\[\begin{bmatrix}7 & 13 & 10 & 10 & 11 \\ 10 & 11 & 12 & 12 & 9 \\ 5 & 7 & 4 & 4 & 3 \\ 8 & 13 & 7 & 7 & 8 \\ 11 & 11 & 9 & 9 & 6\end{bmatrix}\]
+
+
+\subsection*{Verificar pares distintos}
+Sí es fuertemente conexa: todos los pares distintos son alcanzables. Para pares distintos bastan n−1 etapas; la vuelta al mismo vértice puede necesitar n etapas.
+
+\subsection*{Inciso (b)}
+
+\[\begin{bmatrix}0 & 0 & 0 & 0 & 1 \\ 0 & 0 & 1 & 1 & 0 \\ 0 & 1 & 0 & 0 & 1 \\ 1 & 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 1 & 0\end{bmatrix}\]
+
+
+\subsection*{Acumular accesos}
+R=\hspace{0pt}A+\hspace{0pt}A²+\hspace{0pt}…+\hspace{0pt}Aⁿ⁻¹ =\hspace{0pt} 
+\[\begin{bmatrix}1 & 0 & 0 & 1 & 2 \\ 3 & 2 & 2 & 4 & 3 \\ 2 & 2 & 2 & 4 & 4 \\ 2 & 0 & 0 & 1 & 1 \\ 1 & 0 & 0 & 2 & 1\end{bmatrix}\]
+
+
+\subsection*{Verificar pares distintos}
+No es fuertemente conexa. No hay acceso en: P1 → P2,\hspace{0pt} P1 → P3,\hspace{0pt} P4 → P2,\hspace{0pt} P4 → P3,\hspace{0pt} P5 → P2,\hspace{0pt} P5 → P3. Para pares distintos bastan n−1 etapas; la vuelta al mismo vértice puede necesitar n etapas.
+
+\subsection*{Respuesta al ejercicio completo}
+(a): sí es fuertemente conexa. (b): no es fuertemente conexa.
+\newpage
+
+\section*{2.3 / 1 · Reflexión respecto del eje y}
+ Transformar los vértices (1,\hspace{0pt} 1),\hspace{0pt} (2,\hspace{0pt} 1),\hspace{0pt} (2,\hspace{0pt} 3),\hspace{0pt} (1,\hspace{0pt} 3). Determine la imagen mediante la transformación f(v)=\hspace{0pt}Av y bosqueje el resultado.
+
+\subsection*{Datos y regla}
+ A=\hspace{0pt}
+\[\begin{bmatrix}-1 & 0 \\ 0 & 1\end{bmatrix}\]
+. Para cada vértice v=\hspace{0pt}(x,\hspace{0pt}y),\hspace{0pt} f(v)=\hspace{0pt}Av. Se conserva el orden del contorno.
+
+\subsection*{Multiplicación general}
+x′=\hspace{0pt}(-1)x+\hspace{0pt}(0)y; y′=\hspace{0pt}(0)x+\hspace{0pt}(1)y.
+
+\subsection*{Vértice 1: (1,\hspace{0pt}1)}
+x′=\hspace{0pt}(-1)(1)+\hspace{0pt}(0)(1)=\hspace{0pt}-1; y′=\hspace{0pt}(0)(1)+\hspace{0pt}(1)(1)=\hspace{0pt}1. Imagen: (-1,\hspace{0pt}1).
+
+\subsection*{Vértice 2: (2,\hspace{0pt}1)}
+x′=\hspace{0pt}(-1)(2)+\hspace{0pt}(0)(1)=\hspace{0pt}-2; y′=\hspace{0pt}(0)(2)+\hspace{0pt}(1)(1)=\hspace{0pt}1. Imagen: (-2,\hspace{0pt}1).
+
+\subsection*{Vértice 3: (2,\hspace{0pt}3)}
+x′=\hspace{0pt}(-1)(2)+\hspace{0pt}(0)(3)=\hspace{0pt}-2; y′=\hspace{0pt}(0)(2)+\hspace{0pt}(1)(3)=\hspace{0pt}3. Imagen: (-2,\hspace{0pt}3).
+
+\subsection*{Vértice 4: (1,\hspace{0pt}3)}
+x′=\hspace{0pt}(-1)(1)+\hspace{0pt}(0)(3)=\hspace{0pt}-1; y′=\hspace{0pt}(0)(1)+\hspace{0pt}(1)(3)=\hspace{0pt}3. Imagen: (-1,\hspace{0pt}3).
+
+\subsection*{Interpretación geométrica}
+det(A)=\hspace{0pt}-1. El área se multiplica por |det(A)|=\hspace{0pt}1. La orientación se invierte.
+
+\subsection*{Respuesta al ejercicio completo}
+Imagen: (-1,\hspace{0pt} 1),\hspace{0pt} (-2,\hspace{0pt} 1),\hspace{0pt} (-2,\hspace{0pt} 3),\hspace{0pt} (-1,\hspace{0pt} 3).
+\newpage
+
+\section*{2.3 / 2 · Corte horizontal k=\hspace{0pt}3}
+ Transformar los vértices (1,\hspace{0pt} 1),\hspace{0pt} (1,\hspace{0pt} 4),\hspace{0pt} (3,\hspace{0pt} 4),\hspace{0pt} (3,\hspace{0pt} 1). Determine la imagen mediante la transformación f(v)=\hspace{0pt}Av y bosqueje el resultado.
+
+\subsection*{Datos y regla}
+ A=\hspace{0pt}
+\[\begin{bmatrix}1 & 3 \\ 0 & 1\end{bmatrix}\]
+. Para cada vértice v=\hspace{0pt}(x,\hspace{0pt}y),\hspace{0pt} f(v)=\hspace{0pt}Av. Se conserva el orden del contorno.
+
+\subsection*{Multiplicación general}
+x′=\hspace{0pt}(1)x+\hspace{0pt}(3)y; y′=\hspace{0pt}(0)x+\hspace{0pt}(1)y.
+
+\subsection*{Vértice 1: (1,\hspace{0pt}1)}
+x′=\hspace{0pt}(1)(1)+\hspace{0pt}(3)(1)=\hspace{0pt}4; y′=\hspace{0pt}(0)(1)+\hspace{0pt}(1)(1)=\hspace{0pt}1. Imagen: (4,\hspace{0pt}1).
+
+\subsection*{Vértice 2: (1,\hspace{0pt}4)}
+x′=\hspace{0pt}(1)(1)+\hspace{0pt}(3)(4)=\hspace{0pt}13; y′=\hspace{0pt}(0)(1)+\hspace{0pt}(1)(4)=\hspace{0pt}4. Imagen: (13,\hspace{0pt}4).
+
+\subsection*{Vértice 3: (3,\hspace{0pt}4)}
+x′=\hspace{0pt}(1)(3)+\hspace{0pt}(3)(4)=\hspace{0pt}15; y′=\hspace{0pt}(0)(3)+\hspace{0pt}(1)(4)=\hspace{0pt}4. Imagen: (15,\hspace{0pt}4).
+
+\subsection*{Vértice 4: (3,\hspace{0pt}1)}
+x′=\hspace{0pt}(1)(3)+\hspace{0pt}(3)(1)=\hspace{0pt}6; y′=\hspace{0pt}(0)(3)+\hspace{0pt}(1)(1)=\hspace{0pt}1. Imagen: (6,\hspace{0pt}1).
+
+\subsection*{Interpretación geométrica}
+det(A)=\hspace{0pt}1. El área se multiplica por |det(A)|=\hspace{0pt}1. La orientación se conserva.
+
+\subsection*{Respuesta al ejercicio completo}
+Imagen: (4,\hspace{0pt} 1),\hspace{0pt} (13,\hspace{0pt} 4),\hspace{0pt} (15,\hspace{0pt} 4),\hspace{0pt} (6,\hspace{0pt} 1).
+\newpage
+
+\section*{2.3 / 3 · Corte vertical k=\hspace{0pt}−2}
+ Transformar los vértices (1,\hspace{0pt} 1),\hspace{0pt} (1,\hspace{0pt} 4),\hspace{0pt} (3,\hspace{0pt} 4),\hspace{0pt} (3,\hspace{0pt} 1). Determine la imagen mediante la transformación f(v)=\hspace{0pt}Av y bosqueje el resultado.
+
+\subsection*{Datos y regla}
+ A=\hspace{0pt}
+\[\begin{bmatrix}1 & 0 \\ -2 & 1\end{bmatrix}\]
+. Para cada vértice v=\hspace{0pt}(x,\hspace{0pt}y),\hspace{0pt} f(v)=\hspace{0pt}Av. Se conserva el orden del contorno.
+
+\subsection*{Multiplicación general}
+x′=\hspace{0pt}(1)x+\hspace{0pt}(0)y; y′=\hspace{0pt}(-2)x+\hspace{0pt}(1)y.
+
+\subsection*{Vértice 1: (1,\hspace{0pt}1)}
+x′=\hspace{0pt}(1)(1)+\hspace{0pt}(0)(1)=\hspace{0pt}1; y′=\hspace{0pt}(-2)(1)+\hspace{0pt}(1)(1)=\hspace{0pt}-1. Imagen: (1,\hspace{0pt}-1).
+
+\subsection*{Vértice 2: (1,\hspace{0pt}4)}
+x′=\hspace{0pt}(1)(1)+\hspace{0pt}(0)(4)=\hspace{0pt}1; y′=\hspace{0pt}(-2)(1)+\hspace{0pt}(1)(4)=\hspace{0pt}2. Imagen: (1,\hspace{0pt}2).
+
+\subsection*{Vértice 3: (3,\hspace{0pt}4)}
+x′=\hspace{0pt}(1)(3)+\hspace{0pt}(0)(4)=\hspace{0pt}3; y′=\hspace{0pt}(-2)(3)+\hspace{0pt}(1)(4)=\hspace{0pt}-2. Imagen: (3,\hspace{0pt}-2).
+
+\subsection*{Vértice 4: (3,\hspace{0pt}1)}
+x′=\hspace{0pt}(1)(3)+\hspace{0pt}(0)(1)=\hspace{0pt}3; y′=\hspace{0pt}(-2)(3)+\hspace{0pt}(1)(1)=\hspace{0pt}-5. Imagen: (3,\hspace{0pt}-5).
+
+\subsection*{Interpretación geométrica}
+det(A)=\hspace{0pt}1. El área se multiplica por |det(A)|=\hspace{0pt}1. La orientación se conserva.
+
+\subsection*{Respuesta al ejercicio completo}
+Imagen: (1,\hspace{0pt} -1),\hspace{0pt} (1,\hspace{0pt} 2),\hspace{0pt} (3,\hspace{0pt} -2),\hspace{0pt} (3,\hspace{0pt} -5).
+\newpage
+
+\section*{2.3 / 4 · Dilatación y contracción}
+ Transformar los vértices (1,\hspace{0pt} 1),\hspace{0pt} (1,\hspace{0pt} 4),\hspace{0pt} (3,\hspace{0pt} 4),\hspace{0pt} (3,\hspace{0pt} 1). Determine la imagen mediante la transformación f(v)=\hspace{0pt}Av y bosqueje el resultado.
+
+\subsection*{Datos y regla}
+ A=\hspace{0pt}
+\[\begin{bmatrix}4 & 0 \\ 0 & 4\end{bmatrix}\]
+. Para cada vértice v=\hspace{0pt}(x,\hspace{0pt}y),\hspace{0pt} f(v)=\hspace{0pt}Av. Se conserva el orden del contorno.
+
+\subsection*{Multiplicación general}
+x′=\hspace{0pt}(4)x+\hspace{0pt}(0)y; y′=\hspace{0pt}(0)x+\hspace{0pt}(4)y.
+
+\subsection*{Vértice 1: (1,\hspace{0pt}1)}
+x′=\hspace{0pt}(4)(1)+\hspace{0pt}(0)(1)=\hspace{0pt}4; y′=\hspace{0pt}(0)(1)+\hspace{0pt}(4)(1)=\hspace{0pt}4. Imagen: (4,\hspace{0pt}4).
+
+\subsection*{Vértice 2: (1,\hspace{0pt}4)}
+x′=\hspace{0pt}(4)(1)+\hspace{0pt}(0)(4)=\hspace{0pt}4; y′=\hspace{0pt}(0)(1)+\hspace{0pt}(4)(4)=\hspace{0pt}16. Imagen: (4,\hspace{0pt}16).
+
+\subsection*{Vértice 3: (3,\hspace{0pt}4)}
+x′=\hspace{0pt}(4)(3)+\hspace{0pt}(0)(4)=\hspace{0pt}12; y′=\hspace{0pt}(0)(3)+\hspace{0pt}(4)(4)=\hspace{0pt}16. Imagen: (12,\hspace{0pt}16).
+
+\subsection*{Vértice 4: (3,\hspace{0pt}1)}
+x′=\hspace{0pt}(4)(3)+\hspace{0pt}(0)(1)=\hspace{0pt}12; y′=\hspace{0pt}(0)(3)+\hspace{0pt}(4)(1)=\hspace{0pt}4. Imagen: (12,\hspace{0pt}4).
+
+\subsection*{Interpretación geométrica}
+det(A)=\hspace{0pt}16. El área se multiplica por |det(A)|=\hspace{0pt}16. La orientación se conserva.
+
+\subsection*{Inciso (b): k=\hspace{0pt}1/4}
+La imagen de (1,\hspace{0pt}1),\hspace{0pt}(1,\hspace{0pt}4),\hspace{0pt}(3,\hspace{0pt}4),\hspace{0pt}(3,\hspace{0pt}1) es (1/4,\hspace{0pt}1/4),\hspace{0pt}(1/4,\hspace{0pt}1),\hspace{0pt}(3/4,\hspace{0pt}1),\hspace{0pt}(3/4,\hspace{0pt}1/4). El área original 6 pasa a 6/16=\hspace{0pt}3/8; en (a) pasa a 96.
+
+\subsection*{Inciso (b),\hspace{0pt} vértice 1}
+x′=\hspace{0pt}(1/4)(1)+\hspace{0pt}0(1)=\hspace{0pt}1/4; y′=\hspace{0pt}0(1)+\hspace{0pt}(1/4)(1)=\hspace{0pt}1/4.
+
+\subsection*{Inciso (b),\hspace{0pt} vértice 2}
+x′=\hspace{0pt}(1/4)(1)+\hspace{0pt}0(4)=\hspace{0pt}1/4; y′=\hspace{0pt}0(1)+\hspace{0pt}(1/4)(4)=\hspace{0pt}1.
+
+\subsection*{Inciso (b),\hspace{0pt} vértice 3}
+x′=\hspace{0pt}(1/4)(3)+\hspace{0pt}0(4)=\hspace{0pt}3/4; y′=\hspace{0pt}0(3)+\hspace{0pt}(1/4)(4)=\hspace{0pt}1.
+
+\subsection*{Inciso (b),\hspace{0pt} vértice 4}
+x′=\hspace{0pt}(1/4)(3)+\hspace{0pt}0(1)=\hspace{0pt}3/4; y′=\hspace{0pt}0(3)+\hspace{0pt}(1/4)(1)=\hspace{0pt}1/4.
+
+\subsection*{Respuesta al ejercicio completo}
+(a) k=\hspace{0pt}4: (4,\hspace{0pt} 4),\hspace{0pt} (4,\hspace{0pt} 16),\hspace{0pt} (12,\hspace{0pt} 16),\hspace{0pt} (12,\hspace{0pt} 4). (b) k=\hspace{0pt}1/4: (0.25,\hspace{0pt} 0.25),\hspace{0pt} (0.25,\hspace{0pt} 1),\hspace{0pt} (0.75,\hspace{0pt} 1),\hspace{0pt} (0.75,\hspace{0pt} 0.25).
+\newpage
+
+\section*{2.3 / 5 · Dilatación en dirección x}
+ Transformar los vértices (0,\hspace{0pt} 0),\hspace{0pt} (1,\hspace{0pt} 0),\hspace{0pt} (1,\hspace{0pt} 1),\hspace{0pt} (0,\hspace{0pt} 1). Determine la imagen mediante la transformación f(v)=\hspace{0pt}Av y bosqueje el resultado.
+
+\subsection*{Datos y regla}
+ A=\hspace{0pt}
+\[\begin{bmatrix}2 & 0 \\ 0 & 1\end{bmatrix}\]
+. Para cada vértice v=\hspace{0pt}(x,\hspace{0pt}y),\hspace{0pt} f(v)=\hspace{0pt}Av. Se conserva el orden del contorno.
+
+\subsection*{Multiplicación general}
+x′=\hspace{0pt}(2)x+\hspace{0pt}(0)y; y′=\hspace{0pt}(0)x+\hspace{0pt}(1)y.
+
+\subsection*{Vértice 1: (0,\hspace{0pt}0)}
+x′=\hspace{0pt}(2)(0)+\hspace{0pt}(0)(0)=\hspace{0pt}0; y′=\hspace{0pt}(0)(0)+\hspace{0pt}(1)(0)=\hspace{0pt}0. Imagen: (0,\hspace{0pt}0).
+
+\subsection*{Vértice 2: (1,\hspace{0pt}0)}
+x′=\hspace{0pt}(2)(1)+\hspace{0pt}(0)(0)=\hspace{0pt}2; y′=\hspace{0pt}(0)(1)+\hspace{0pt}(1)(0)=\hspace{0pt}0. Imagen: (2,\hspace{0pt}0).
+
+\subsection*{Vértice 3: (1,\hspace{0pt}1)}
+x′=\hspace{0pt}(2)(1)+\hspace{0pt}(0)(1)=\hspace{0pt}2; y′=\hspace{0pt}(0)(1)+\hspace{0pt}(1)(1)=\hspace{0pt}1. Imagen: (2,\hspace{0pt}1).
+
+\subsection*{Vértice 4: (0,\hspace{0pt}1)}
+x′=\hspace{0pt}(2)(0)+\hspace{0pt}(0)(1)=\hspace{0pt}0; y′=\hspace{0pt}(0)(0)+\hspace{0pt}(1)(1)=\hspace{0pt}1. Imagen: (0,\hspace{0pt}1).
+
+\subsection*{Interpretación geométrica}
+det(A)=\hspace{0pt}2. El área se multiplica por |det(A)|=\hspace{0pt}2. La orientación se conserva.
+
+\subsection*{Respuesta al ejercicio completo}
+Imagen: (0,\hspace{0pt} 0),\hspace{0pt} (2,\hspace{0pt} 0),\hspace{0pt} (2,\hspace{0pt} 1),\hspace{0pt} (0,\hspace{0pt} 1).
+\newpage
+
+\section*{2.3 / 6 · Contracción en dirección y}
+ Transformar los vértices (0,\hspace{0pt} 0),\hspace{0pt} (1,\hspace{0pt} 0),\hspace{0pt} (1,\hspace{0pt} 1),\hspace{0pt} (0,\hspace{0pt} 1). Determine la imagen mediante la transformación f(v)=\hspace{0pt}Av y bosqueje el resultado.
+
+\subsection*{Datos y regla}
+ A=\hspace{0pt}
+\[\begin{bmatrix}1 & 0 \\ 0 & 1 \cdot \frac{1}{2}\end{bmatrix}\]
+. Para cada vértice v=\hspace{0pt}(x,\hspace{0pt}y),\hspace{0pt} f(v)=\hspace{0pt}Av. Se conserva el orden del contorno.
+
+\subsection*{Multiplicación general}
+x′=\hspace{0pt}(1)x+\hspace{0pt}(0)y; y′=\hspace{0pt}(0)x+\hspace{0pt}(1/2)y.
+
+\subsection*{Vértice 1: (0,\hspace{0pt}0)}
+x′=\hspace{0pt}(1)(0)+\hspace{0pt}(0)(0)=\hspace{0pt}0; y′=\hspace{0pt}(0)(0)+\hspace{0pt}(1/2)(0)=\hspace{0pt}0. Imagen: (0,\hspace{0pt}0).
+
+\subsection*{Vértice 2: (1,\hspace{0pt}0)}
+x′=\hspace{0pt}(1)(1)+\hspace{0pt}(0)(0)=\hspace{0pt}1; y′=\hspace{0pt}(0)(1)+\hspace{0pt}(1/2)(0)=\hspace{0pt}0. Imagen: (1,\hspace{0pt}0).
+
+\subsection*{Vértice 3: (1,\hspace{0pt}1)}
+x′=\hspace{0pt}(1)(1)+\hspace{0pt}(0)(1)=\hspace{0pt}1; y′=\hspace{0pt}(0)(1)+\hspace{0pt}(1/2)(1)=\hspace{0pt}1/2. Imagen: (1,\hspace{0pt}1/2).
+
+\subsection*{Vértice 4: (0,\hspace{0pt}1)}
+x′=\hspace{0pt}(1)(0)+\hspace{0pt}(0)(1)=\hspace{0pt}0; y′=\hspace{0pt}(0)(0)+\hspace{0pt}(1/2)(1)=\hspace{0pt}1/2. Imagen: (0,\hspace{0pt}1/2).
+
+\subsection*{Interpretación geométrica}
+det(A)=\hspace{0pt}1/2. El área se multiplica por |det(A)|=\hspace{0pt}1/2. La orientación se conserva.
+
+\subsection*{Respuesta al ejercicio completo}
+Imagen: (0,\hspace{0pt} 0),\hspace{0pt} (1,\hspace{0pt} 0),\hspace{0pt} (1,\hspace{0pt} 0.5),\hspace{0pt} (0,\hspace{0pt} 0.5).
+\newpage
+
+\section*{2.3 / 7 · Imagen de un triángulo}
+ Transformar los vértices (5,\hspace{0pt} 0),\hspace{0pt} (0,\hspace{0pt} 3),\hspace{0pt} (2,\hspace{0pt} −1). Determine la imagen mediante la transformación f(v)=\hspace{0pt}Av y bosqueje el resultado.
+
+\subsection*{Datos y regla}
+ A=\hspace{0pt}
+\[\begin{bmatrix}-2 & 1 \\ 3 & 4\end{bmatrix}\]
+. Para cada vértice v=\hspace{0pt}(x,\hspace{0pt}y),\hspace{0pt} f(v)=\hspace{0pt}Av. Se conserva el orden del contorno.
+
+\subsection*{Multiplicación general}
+x′=\hspace{0pt}(-2)x+\hspace{0pt}(1)y; y′=\hspace{0pt}(3)x+\hspace{0pt}(4)y.
+
+\subsection*{Vértice 1: (5,\hspace{0pt}0)}
+x′=\hspace{0pt}(-2)(5)+\hspace{0pt}(1)(0)=\hspace{0pt}-10; y′=\hspace{0pt}(3)(5)+\hspace{0pt}(4)(0)=\hspace{0pt}15. Imagen: (-10,\hspace{0pt}15).
+
+\subsection*{Vértice 2: (0,\hspace{0pt}3)}
+x′=\hspace{0pt}(-2)(0)+\hspace{0pt}(1)(3)=\hspace{0pt}3; y′=\hspace{0pt}(3)(0)+\hspace{0pt}(4)(3)=\hspace{0pt}12. Imagen: (3,\hspace{0pt}12).
+
+\subsection*{Vértice 3: (2,\hspace{0pt}-1)}
+x′=\hspace{0pt}(-2)(2)+\hspace{0pt}(1)(-1)=\hspace{0pt}-5; y′=\hspace{0pt}(3)(2)+\hspace{0pt}(4)(-1)=\hspace{0pt}2. Imagen: (-5,\hspace{0pt}2).
+
+\subsection*{Interpretación geométrica}
+det(A)=\hspace{0pt}-11. El área se multiplica por |det(A)|=\hspace{0pt}11. La orientación se invierte.
+
+\subsection*{Respuesta al ejercicio completo}
+Imagen: (-10,\hspace{0pt} 15),\hspace{0pt} (3,\hspace{0pt} 12),\hspace{0pt} (-5,\hspace{0pt} 2).
+\newpage
+
+\section*{2.3 / 8 · Transformación del triángulo}
+ Transformar los vértices (1,\hspace{0pt} 1),\hspace{0pt} (−3,\hspace{0pt} −3),\hspace{0pt} (2,\hspace{0pt} −1). Determine la imagen mediante la transformación f(v)=\hspace{0pt}Av y bosqueje el resultado.
+
+\subsection*{Datos y regla}
+ A=\hspace{0pt}
+\[\begin{bmatrix}4 & -3 \\ -4 & 2\end{bmatrix}\]
+. Para cada vértice v=\hspace{0pt}(x,\hspace{0pt}y),\hspace{0pt} f(v)=\hspace{0pt}Av. Se conserva el orden del contorno.
+
+\subsection*{Multiplicación general}
+x′=\hspace{0pt}(4)x+\hspace{0pt}(-3)y; y′=\hspace{0pt}(-4)x+\hspace{0pt}(2)y.
+
+\subsection*{Vértice 1: (1,\hspace{0pt}1)}
+x′=\hspace{0pt}(4)(1)+\hspace{0pt}(-3)(1)=\hspace{0pt}1; y′=\hspace{0pt}(-4)(1)+\hspace{0pt}(2)(1)=\hspace{0pt}-2. Imagen: (1,\hspace{0pt}-2).
+
+\subsection*{Vértice 2: (-3,\hspace{0pt}-3)}
+x′=\hspace{0pt}(4)(-3)+\hspace{0pt}(-3)(-3)=\hspace{0pt}-3; y′=\hspace{0pt}(-4)(-3)+\hspace{0pt}(2)(-3)=\hspace{0pt}6. Imagen: (-3,\hspace{0pt}6).
+
+\subsection*{Vértice 3: (2,\hspace{0pt}-1)}
+x′=\hspace{0pt}(4)(2)+\hspace{0pt}(-3)(-1)=\hspace{0pt}11; y′=\hspace{0pt}(-4)(2)+\hspace{0pt}(2)(-1)=\hspace{0pt}-10. Imagen: (11,\hspace{0pt}-10).
+
+\subsection*{Interpretación geométrica}
+det(A)=\hspace{0pt}-4. El área se multiplica por |det(A)|=\hspace{0pt}4. La orientación se invierte.
+
+\subsection*{Respuesta al ejercicio completo}
+Imagen: (1,\hspace{0pt} -2),\hspace{0pt} (-3,\hspace{0pt} 6),\hspace{0pt} (11,\hspace{0pt} -10).
+\newpage
+
+\section*{2.3 / 9 · Rotación de 60°}
+Sea f una rotación antihoraria de 60°. Para el triángulo del ejercicio 8,\hspace{0pt} con vértices (1,\hspace{0pt}1),\hspace{0pt} (−3,\hspace{0pt}−3) y (2,\hspace{0pt}−1),\hspace{0pt} determine las coordenadas y dibuje su imagen bajo f.
+
+\subsection*{Datos y regla}
+ A=\hspace{0pt}
+\[\begin{bmatrix}1 \cdot \frac{1}{2} & \frac{\left(-1\right) \sqrt{3}}{2} \\ \frac{\sqrt{3}}{2} & 1 \cdot \frac{1}{2}\end{bmatrix}\]
+. Para cada vértice v=\hspace{0pt}(x,\hspace{0pt}y),\hspace{0pt} f(v)=\hspace{0pt}Av. Se conserva el orden del contorno.
+
+\subsection*{Multiplicación general}
+x′=\hspace{0pt}(1/2)x+\hspace{0pt}(-sqrt(3)/2)y; y′=\hspace{0pt}(sqrt(3)/2)x+\hspace{0pt}(1/2)y.
+
+\subsection*{Vértice 1: (1,\hspace{0pt}1)}
+x′=\hspace{0pt}(1/2)(1)+\hspace{0pt}(-sqrt(3)/2)(1)=\hspace{0pt}1/2 - sqrt(3)/2; y′=\hspace{0pt}(sqrt(3)/2)(1)+\hspace{0pt}(1/2)(1)=\hspace{0pt}1/2 +\hspace{0pt} sqrt(3)/2. Imagen: (1/2 - sqrt(3)/2,\hspace{0pt}1/2 +\hspace{0pt} sqrt(3)/2).
+
+\subsection*{Vértice 2: (-3,\hspace{0pt}-3)}
+x′=\hspace{0pt}(1/2)(-3)+\hspace{0pt}(-sqrt(3)/2)(-3)=\hspace{0pt}-3/2 +\hspace{0pt} 3*sqrt(3)/2; y′=\hspace{0pt}(sqrt(3)/2)(-3)+\hspace{0pt}(1/2)(-3)=\hspace{0pt}-3*sqrt(3)/2 - 3/2. Imagen: (-3/2 +\hspace{0pt} 3*sqrt(3)/2,\hspace{0pt}-3*sqrt(3)/2 - 3/2).
+
+\subsection*{Vértice 3: (2,\hspace{0pt}-1)}
+x′=\hspace{0pt}(1/2)(2)+\hspace{0pt}(-sqrt(3)/2)(-1)=\hspace{0pt}sqrt(3)/2 +\hspace{0pt} 1; y′=\hspace{0pt}(sqrt(3)/2)(2)+\hspace{0pt}(1/2)(-1)=\hspace{0pt}-1/2 +\hspace{0pt} sqrt(3). Imagen: (sqrt(3)/2 +\hspace{0pt} 1,\hspace{0pt}-1/2 +\hspace{0pt} sqrt(3)).
+
+\subsection*{Interpretación geométrica}
+det(A)=\hspace{0pt}1. El área se multiplica por |det(A)|=\hspace{0pt}1. La orientación se conserva.
+
+\subsection*{Respuesta al ejercicio completo}
+Coordenadas aproximadas (las expresiones exactas aparecen en el desarrollo). Imagen: (-0.366025,\hspace{0pt} 1.366025),\hspace{0pt} (1.098076,\hspace{0pt} -4.098076),\hspace{0pt} (1.866025,\hspace{0pt} 1.232051).
+\newpage
+
+\section*{2.3 / 10 · El orden de composición}
+Sean f₁ la reflexión respecto del eje y y f₂ la rotación antihoraria de π/2 radianes. Demuestre que aplicar primero f₂ y luego f₁ produce una transformación distinta de aplicar primero f₁ y luego f₂.
+
+\subsection*{Datos y regla}
+ A=\hspace{0pt}
+\[\begin{bmatrix}0 & -1 \\ -1 & 0\end{bmatrix}\]
+. Para cada vértice v=\hspace{0pt}(x,\hspace{0pt}y),\hspace{0pt} f(v)=\hspace{0pt}Av. Se conserva el orden del contorno.
+
+\subsection*{Multiplicación general}
+x′=\hspace{0pt}(0)x+\hspace{0pt}(-1)y; y′=\hspace{0pt}(-1)x+\hspace{0pt}(0)y.
+
+\subsection*{Vértice 1: (0,\hspace{0pt}0)}
+x′=\hspace{0pt}(0)(0)+\hspace{0pt}(-1)(0)=\hspace{0pt}0; y′=\hspace{0pt}(-1)(0)+\hspace{0pt}(0)(0)=\hspace{0pt}0. Imagen: (0,\hspace{0pt}0).
+
+\subsection*{Vértice 2: (1,\hspace{0pt}0)}
+x′=\hspace{0pt}(0)(1)+\hspace{0pt}(-1)(0)=\hspace{0pt}0; y′=\hspace{0pt}(-1)(1)+\hspace{0pt}(0)(0)=\hspace{0pt}-1. Imagen: (0,\hspace{0pt}-1).
+
+\subsection*{Vértice 3: (1,\hspace{0pt}1)}
+x′=\hspace{0pt}(0)(1)+\hspace{0pt}(-1)(1)=\hspace{0pt}-1; y′=\hspace{0pt}(-1)(1)+\hspace{0pt}(0)(1)=\hspace{0pt}-1. Imagen: (-1,\hspace{0pt}-1).
+
+\subsection*{Vértice 4: (0,\hspace{0pt}1)}
+x′=\hspace{0pt}(0)(0)+\hspace{0pt}(-1)(1)=\hspace{0pt}-1; y′=\hspace{0pt}(-1)(0)+\hspace{0pt}(0)(1)=\hspace{0pt}0. Imagen: (-1,\hspace{0pt}0).
+
+\subsection*{Interpretación geométrica}
+det(A)=\hspace{0pt}-1. El área se multiplica por |det(A)|=\hspace{0pt}1. La orientación se invierte.
+
+\subsection*{Primero reflexión,\hspace{0pt} luego rotación}
+f₂∘f₁ corresponde a R·F=\hspace{0pt}
+\[\begin{bmatrix}0 & -1 \\ -1 & 0\end{bmatrix}\]
+.
+
+\subsection*{Orden inverso}
+f₁∘f₂ corresponde a F·R=\hspace{0pt}
+\[\begin{bmatrix}0 & 1 \\ 1 & 0\end{bmatrix}\]
+. Para v=\hspace{0pt}(1,\hspace{0pt}0),\hspace{0pt} R·Fv=\hspace{0pt}(0,\hspace{0pt}−1) mientras F·Rv=\hspace{0pt}(0,\hspace{0pt}1). Son diferentes.
+
+\subsection*{Respuesta al ejercicio completo}
+R·F=\hspace{0pt}
+\[\begin{bmatrix}0 & -1 \\ -1 & 0\end{bmatrix}\]
+ y F·R=\hspace{0pt}
+\[\begin{bmatrix}0 & 1 \\ 1 & 0\end{bmatrix}\]
+. Son distintas: sobre (1,\hspace{0pt}0) producen (0,\hspace{0pt}−1) y (0,\hspace{0pt}1),\hspace{0pt} respectivamente.
+\newpage
+
+\section*{2.3 / 11 · Matriz singular y colapso}
+Sea A=\hspace{0pt}
+\[\begin{bmatrix}1 & 2 \\ 2 & 4\end{bmatrix}\]
+ y sea T el triángulo del ejercicio 8,\hspace{0pt} con vértices (1,\hspace{0pt}1),\hspace{0pt} (−3,\hspace{0pt}−3) y (2,\hspace{0pt}−1). Describa la imagen de T bajo la transformación f(v)=\hspace{0pt}Av.
+
+\subsection*{Datos y regla}
+ A=\hspace{0pt}
+\[\begin{bmatrix}1 & 2 \\ 2 & 4\end{bmatrix}\]
+. Para cada vértice v=\hspace{0pt}(x,\hspace{0pt}y),\hspace{0pt} f(v)=\hspace{0pt}Av. Se conserva el orden del contorno.
+
+\subsection*{Multiplicación general}
+x′=\hspace{0pt}(1)x+\hspace{0pt}(2)y; y′=\hspace{0pt}(2)x+\hspace{0pt}(4)y.
+
+\subsection*{Vértice 1: (1,\hspace{0pt}1)}
+x′=\hspace{0pt}(1)(1)+\hspace{0pt}(2)(1)=\hspace{0pt}3; y′=\hspace{0pt}(2)(1)+\hspace{0pt}(4)(1)=\hspace{0pt}6. Imagen: (3,\hspace{0pt}6).
+
+\subsection*{Vértice 2: (-3,\hspace{0pt}-3)}
+x′=\hspace{0pt}(1)(-3)+\hspace{0pt}(2)(-3)=\hspace{0pt}-9; y′=\hspace{0pt}(2)(-3)+\hspace{0pt}(4)(-3)=\hspace{0pt}-18. Imagen: (-9,\hspace{0pt}-18).
+
+\subsection*{Vértice 3: (2,\hspace{0pt}-1)}
+x′=\hspace{0pt}(1)(2)+\hspace{0pt}(2)(-1)=\hspace{0pt}0; y′=\hspace{0pt}(2)(2)+\hspace{0pt}(4)(-1)=\hspace{0pt}0. Imagen: (0,\hspace{0pt}0).
+
+\subsection*{Interpretación geométrica}
+det(A)=\hspace{0pt}0. El área se multiplica por |det(A)|=\hspace{0pt}0. La figura colapsa sobre una recta o un punto.
+
+\subsection*{Describir toda la imagen}
+Imágenes: (3,\hspace{0pt}6),\hspace{0pt}(−9,\hspace{0pt}−18),\hspace{0pt}(0,\hspace{0pt}0). Todas satisfacen y=\hspace{0pt}2x. El triángulo lleno se convierte en el segmento entre (−9,\hspace{0pt}−18) y (3,\hspace{0pt}6); el área final es cero.
+
+\subsection*{Respuesta al ejercicio completo}
+Imagen: (3,\hspace{0pt} 6),\hspace{0pt} (-9,\hspace{0pt} -18),\hspace{0pt} (0,\hspace{0pt} 0).
+\newpage
+
+\section*{2.3 / 12 · Escalamiento del ejemplo 5}
+El ejemplo 5 utiliza A=\hspace{0pt}diag(h,\hspace{0pt}k); aquí h=\hspace{0pt}2 y k=\hspace{0pt}3. Transformar los vértices (0,\hspace{0pt} 0),\hspace{0pt} (1,\hspace{0pt} 0),\hspace{0pt} (1,\hspace{0pt} 1),\hspace{0pt} (0,\hspace{0pt} 1). Determine la imagen mediante la transformación f(v)=\hspace{0pt}Av y bosqueje el resultado.
+
+\subsection*{Datos y regla}
+El ejemplo 5 utiliza A=\hspace{0pt}diag(h,\hspace{0pt}k); aquí h=\hspace{0pt}2 y k=\hspace{0pt}3. A=\hspace{0pt}
+\[\begin{bmatrix}2 & 0 \\ 0 & 3\end{bmatrix}\]
+. Para cada vértice v=\hspace{0pt}(x,\hspace{0pt}y),\hspace{0pt} f(v)=\hspace{0pt}Av. Se conserva el orden del contorno.
+
+\subsection*{Multiplicación general}
+x′=\hspace{0pt}(2)x+\hspace{0pt}(0)y; y′=\hspace{0pt}(0)x+\hspace{0pt}(3)y.
+
+\subsection*{Vértice 1: (0,\hspace{0pt}0)}
+x′=\hspace{0pt}(2)(0)+\hspace{0pt}(0)(0)=\hspace{0pt}0; y′=\hspace{0pt}(0)(0)+\hspace{0pt}(3)(0)=\hspace{0pt}0. Imagen: (0,\hspace{0pt}0).
+
+\subsection*{Vértice 2: (1,\hspace{0pt}0)}
+x′=\hspace{0pt}(2)(1)+\hspace{0pt}(0)(0)=\hspace{0pt}2; y′=\hspace{0pt}(0)(1)+\hspace{0pt}(3)(0)=\hspace{0pt}0. Imagen: (2,\hspace{0pt}0).
+
+\subsection*{Vértice 3: (1,\hspace{0pt}1)}
+x′=\hspace{0pt}(2)(1)+\hspace{0pt}(0)(1)=\hspace{0pt}2; y′=\hspace{0pt}(0)(1)+\hspace{0pt}(3)(1)=\hspace{0pt}3. Imagen: (2,\hspace{0pt}3).
+
+\subsection*{Vértice 4: (0,\hspace{0pt}1)}
+x′=\hspace{0pt}(2)(0)+\hspace{0pt}(0)(1)=\hspace{0pt}0; y′=\hspace{0pt}(0)(0)+\hspace{0pt}(3)(1)=\hspace{0pt}3. Imagen: (0,\hspace{0pt}3).
+
+\subsection*{Interpretación geométrica}
+det(A)=\hspace{0pt}6. El área se multiplica por |det(A)|=\hspace{0pt}6. La orientación se conserva.
+
+\subsection*{Respuesta al ejercicio completo}
+Imagen: (0,\hspace{0pt} 0),\hspace{0pt} (2,\hspace{0pt} 0),\hspace{0pt} (2,\hspace{0pt} 3),\hspace{0pt} (0,\hspace{0pt} 3).
+\newpage
+
+\section*{2.3 / 13 · Imagen del cuadrado}
+ Transformar los vértices (0,\hspace{0pt} 0),\hspace{0pt} (1,\hspace{0pt} 0),\hspace{0pt} (1,\hspace{0pt} 1),\hspace{0pt} (0,\hspace{0pt} 1). Determine la imagen mediante la transformación f(v)=\hspace{0pt}Av y bosqueje el resultado.
+
+\subsection*{Datos y regla}
+ A=\hspace{0pt}
+\[\begin{bmatrix}1 & -1 \\ 2 & 3\end{bmatrix}\]
+. Para cada vértice v=\hspace{0pt}(x,\hspace{0pt}y),\hspace{0pt} f(v)=\hspace{0pt}Av. Se conserva el orden del contorno.
+
+\subsection*{Multiplicación general}
+x′=\hspace{0pt}(1)x+\hspace{0pt}(-1)y; y′=\hspace{0pt}(2)x+\hspace{0pt}(3)y.
+
+\subsection*{Vértice 1: (0,\hspace{0pt}0)}
+x′=\hspace{0pt}(1)(0)+\hspace{0pt}(-1)(0)=\hspace{0pt}0; y′=\hspace{0pt}(2)(0)+\hspace{0pt}(3)(0)=\hspace{0pt}0. Imagen: (0,\hspace{0pt}0).
+
+\subsection*{Vértice 2: (1,\hspace{0pt}0)}
+x′=\hspace{0pt}(1)(1)+\hspace{0pt}(-1)(0)=\hspace{0pt}1; y′=\hspace{0pt}(2)(1)+\hspace{0pt}(3)(0)=\hspace{0pt}2. Imagen: (1,\hspace{0pt}2).
+
+\subsection*{Vértice 3: (1,\hspace{0pt}1)}
+x′=\hspace{0pt}(1)(1)+\hspace{0pt}(-1)(1)=\hspace{0pt}0; y′=\hspace{0pt}(2)(1)+\hspace{0pt}(3)(1)=\hspace{0pt}5. Imagen: (0,\hspace{0pt}5).
+
+\subsection*{Vértice 4: (0,\hspace{0pt}1)}
+x′=\hspace{0pt}(1)(0)+\hspace{0pt}(-1)(1)=\hspace{0pt}-1; y′=\hspace{0pt}(2)(0)+\hspace{0pt}(3)(1)=\hspace{0pt}3. Imagen: (-1,\hspace{0pt}3).
+
+\subsection*{Interpretación geométrica}
+det(A)=\hspace{0pt}5. El área se multiplica por |det(A)|=\hspace{0pt}5. La orientación se conserva.
+
+\subsection*{Respuesta al ejercicio completo}
+Imagen: (0,\hspace{0pt} 0),\hspace{0pt} (1,\hspace{0pt} 2),\hspace{0pt} (0,\hspace{0pt} 5),\hspace{0pt} (-1,\hspace{0pt} 3).
+\newpage
+
+\section*{2.3 / 14 · Dos formas de transformar un cuadrado}
+Sea S el cuadrado unitario. Para cada imagen (a) y (b) de la figura del libro,\hspace{0pt} determine dos maneras distintas de obtenerla mediante las transformaciones indicadas. Puede aplicar varias transformaciones sucesivas.
+
+\subsection*{Datos y regla}
+ A=\hspace{0pt}
+\[\begin{bmatrix}\frac{\sqrt{2}}{2} & \frac{\left(-1\right) \sqrt{2}}{2} \\ \frac{\left(-1\right) \sqrt{2}}{2} & \frac{\left(-1\right) \sqrt{2}}{2}\end{bmatrix}\]
+. Para cada vértice v=\hspace{0pt}(x,\hspace{0pt}y),\hspace{0pt} f(v)=\hspace{0pt}Av. Se conserva el orden del contorno.
+
+\subsection*{Multiplicación general}
+x′=\hspace{0pt}(sqrt(2)/2)x+\hspace{0pt}(-sqrt(2)/2)y; y′=\hspace{0pt}(-sqrt(2)/2)x+\hspace{0pt}(-sqrt(2)/2)y.
+
+\subsection*{Vértice 1: (0,\hspace{0pt}0)}
+x′=\hspace{0pt}(sqrt(2)/2)(0)+\hspace{0pt}(-sqrt(2)/2)(0)=\hspace{0pt}0; y′=\hspace{0pt}(-sqrt(2)/2)(0)+\hspace{0pt}(-sqrt(2)/2)(0)=\hspace{0pt}0. Imagen: (0,\hspace{0pt}0).
+
+\subsection*{Vértice 2: (1,\hspace{0pt}0)}
+x′=\hspace{0pt}(sqrt(2)/2)(1)+\hspace{0pt}(-sqrt(2)/2)(0)=\hspace{0pt}sqrt(2)/2; y′=\hspace{0pt}(-sqrt(2)/2)(1)+\hspace{0pt}(-sqrt(2)/2)(0)=\hspace{0pt}-sqrt(2)/2. Imagen: (sqrt(2)/2,\hspace{0pt}-sqrt(2)/2).
+
+\subsection*{Vértice 3: (1,\hspace{0pt}1)}
+x′=\hspace{0pt}(sqrt(2)/2)(1)+\hspace{0pt}(-sqrt(2)/2)(1)=\hspace{0pt}0; y′=\hspace{0pt}(-sqrt(2)/2)(1)+\hspace{0pt}(-sqrt(2)/2)(1)=\hspace{0pt}-sqrt(2). Imagen: (0,\hspace{0pt}-sqrt(2)).
+
+\subsection*{Vértice 4: (0,\hspace{0pt}1)}
+x′=\hspace{0pt}(sqrt(2)/2)(0)+\hspace{0pt}(-sqrt(2)/2)(1)=\hspace{0pt}-sqrt(2)/2; y′=\hspace{0pt}(-sqrt(2)/2)(0)+\hspace{0pt}(-sqrt(2)/2)(1)=\hspace{0pt}-sqrt(2)/2. Imagen: (-sqrt(2)/2,\hspace{0pt}-sqrt(2)/2).
+
+\subsection*{Interpretación geométrica}
+det(A)=\hspace{0pt}-1. El área se multiplica por |det(A)|=\hspace{0pt}1. La orientación se invierte.
+
+\subsection*{Inciso (a): rombo inferior}
+Vértices imagen: (0,\hspace{0pt}0),\hspace{0pt}(√2/2,\hspace{0pt}−√2/2),\hspace{0pt}(0,\hspace{0pt}−√2),\hspace{0pt}(−√2/2,\hspace{0pt}−√2/2). Método 1: reflejar en x y después rotar −45°. Método 2: rotar +\hspace{0pt}45° y después reflejar en x. R(−45°)Fₓ=\hspace{0pt}FₓR(45°).
+
+\subsection*{Inciso (b): cuadrado inferior izquierdo}
+Método 1: rotar 180°,\hspace{0pt} matriz −I. Método 2: reflejar en x y luego en y,\hspace{0pt} FᵧFₓ=\hspace{0pt}−I. Vértices: (0,\hspace{0pt}0),\hspace{0pt}(−1,\hspace{0pt}0),\hspace{0pt}(−1,\hspace{0pt}−1),\hspace{0pt}(0,\hspace{0pt}−1).
+
+\subsection*{Respuesta al ejercicio completo}
+Coordenadas aproximadas (las expresiones exactas aparecen en el desarrollo). (a) rombo: (0,\hspace{0pt} 0),\hspace{0pt} (0.707107,\hspace{0pt} -0.707107),\hspace{0pt} (0,\hspace{0pt} -1.414214),\hspace{0pt} (-0.707107,\hspace{0pt} -0.707107). (b) cuadrado: (0,\hspace{0pt} 0),\hspace{0pt} (-1,\hspace{0pt} 0),\hspace{0pt} (-1,\hspace{0pt} -1),\hspace{0pt} (0,\hspace{0pt} -1).
+\newpage
+
+\section*{2.3 / 15 · Composiciones sobre el triángulo}
+Sea S el triángulo con vértices (−2,\hspace{0pt}0),\hspace{0pt} (2,\hspace{0pt}0) y (0,\hspace{0pt}2). Para cada imagen (a) y (b) del libro,\hspace{0pt} determine dos maneras distintas de obtenerla mediante las transformaciones indicadas; puede aplicar varias sucesivamente.
+
+\subsection*{Datos y regla}
+ A=\hspace{0pt}
+\[\begin{bmatrix}0 & 1 \\ -1 & 0\end{bmatrix}\]
+. Para cada vértice v=\hspace{0pt}(x,\hspace{0pt}y),\hspace{0pt} f(v)=\hspace{0pt}Av. Se conserva el orden del contorno.
+
+\subsection*{Multiplicación general}
+x′=\hspace{0pt}(0)x+\hspace{0pt}(1)y; y′=\hspace{0pt}(-1)x+\hspace{0pt}(0)y.
+
+\subsection*{Vértice 1: (-2,\hspace{0pt}0)}
+x′=\hspace{0pt}(0)(-2)+\hspace{0pt}(1)(0)=\hspace{0pt}0; y′=\hspace{0pt}(-1)(-2)+\hspace{0pt}(0)(0)=\hspace{0pt}2. Imagen: (0,\hspace{0pt}2).
+
+\subsection*{Vértice 2: (2,\hspace{0pt}0)}
+x′=\hspace{0pt}(0)(2)+\hspace{0pt}(1)(0)=\hspace{0pt}0; y′=\hspace{0pt}(-1)(2)+\hspace{0pt}(0)(0)=\hspace{0pt}-2. Imagen: (0,\hspace{0pt}-2).
+
+\subsection*{Vértice 3: (0,\hspace{0pt}2)}
+x′=\hspace{0pt}(0)(0)+\hspace{0pt}(1)(2)=\hspace{0pt}2; y′=\hspace{0pt}(-1)(0)+\hspace{0pt}(0)(2)=\hspace{0pt}0. Imagen: (2,\hspace{0pt}0).
+
+\subsection*{Interpretación geométrica}
+det(A)=\hspace{0pt}1. El área se multiplica por |det(A)|=\hspace{0pt}1. La orientación se conserva.
+
+\subsection*{Inciso (a)}
+Método 1: rotar −90°. Método 2: reflejar en y=\hspace{0pt}x y luego reflejar en x. Matriz 
+\[\begin{bmatrix}0 & 1 \\ -1 & 0\end{bmatrix}\]
+. Imágenes (0,\hspace{0pt}2),\hspace{0pt}(0,\hspace{0pt}−2),\hspace{0pt}(2,\hspace{0pt}0).
+
+\subsection*{Inciso (b)}
+Método 1: reflejar en x y rotar +\hspace{0pt}45°. Método 2: reflejar en y=\hspace{0pt}x y rotar −45°. Ambas matrices son 
+\[\begin{bmatrix}q & q \\ q & - q\end{bmatrix}\]
+,\hspace{0pt} q=\hspace{0pt}√2/2. Imágenes (−√2,\hspace{0pt}−√2),\hspace{0pt}(√2,\hspace{0pt}√2),\hspace{0pt}(√2,\hspace{0pt}−√2).
+
+\subsection*{Respuesta al ejercicio completo}
+Coordenadas aproximadas (las expresiones exactas aparecen en el desarrollo). (a): (0,\hspace{0pt} 2),\hspace{0pt} (0,\hspace{0pt} -2),\hspace{0pt} (2,\hspace{0pt} 0). (b): (-1.414214,\hspace{0pt} -1.414214),\hspace{0pt} (1.414214,\hspace{0pt} 1.414214),\hspace{0pt} (1.414214,\hspace{0pt} -1.414214).
+\newpage
+
+\section*{2.3 / ML.1 · Circunferencia y elipses sucesivas}
+Aplicar A=\hspace{0pt}diag(0.5,\hspace{0pt}1) una,\hspace{0pt} dos y tres veces a la circunferencia unitaria. Determine la imagen mediante la transformación f(v)=\hspace{0pt}Av y bosqueje el resultado.
+
+\subsection*{Inciso (a)}
+(cos θ,\hspace{0pt}sin θ)→(0.5 cos θ,\hspace{0pt}sin θ). Semiejes 1/2 y 1; ecuación 4x²+\hspace{0pt}y²=\hspace{0pt}1.
+
+\subsection*{Inciso (b)}
+A²=\hspace{0pt}diag(1/4,\hspace{0pt}1); imagen (cos θ/4,\hspace{0pt}sin θ),\hspace{0pt} ecuación 16x²+\hspace{0pt}y²=\hspace{0pt}1.
+
+\subsection*{Incisos (c) y (d)}
+Cada aplicación divide por dos la coordenada x y conserva y. La tercera produce A³=\hspace{0pt}diag(1/8,\hspace{0pt}1): una elipse más estrecha,\hspace{0pt} dentro de la segunda; coinciden en (0,\hspace{0pt}±1).
+
+\subsection*{Respuesta al ejercicio completo}
+Una vez: semiejes 0.5 y 1. Dos veces: semiejes 0.25 y 1. Tres veces: semiejes 0.125 y 1.
+\newpage
+
+\section*{2.3 / ML.2 · Áreas y composición}
+ Transformar los vértices (0,\hspace{0pt} 0),\hspace{0pt} (1,\hspace{0pt} 0),\hspace{0pt} (1,\hspace{0pt} 1),\hspace{0pt} (0,\hspace{0pt} 1). Determine la imagen mediante la transformación f(v)=\hspace{0pt}Av y bosqueje el resultado.
+
+\subsection*{Datos y regla}
+ A=\hspace{0pt}
+\[\begin{bmatrix}2 & 0 \\ 0 & 4\end{bmatrix}\]
+. Para cada vértice v=\hspace{0pt}(x,\hspace{0pt}y),\hspace{0pt} f(v)=\hspace{0pt}Av. Se conserva el orden del contorno.
+
+\subsection*{Multiplicación general}
+x′=\hspace{0pt}(2)x+\hspace{0pt}(0)y; y′=\hspace{0pt}(0)x+\hspace{0pt}(4)y.
+
+\subsection*{Vértice 1: (0,\hspace{0pt}0)}
+x′=\hspace{0pt}(2)(0)+\hspace{0pt}(0)(0)=\hspace{0pt}0; y′=\hspace{0pt}(0)(0)+\hspace{0pt}(4)(0)=\hspace{0pt}0. Imagen: (0,\hspace{0pt}0).
+
+\subsection*{Vértice 2: (1,\hspace{0pt}0)}
+x′=\hspace{0pt}(2)(1)+\hspace{0pt}(0)(0)=\hspace{0pt}2; y′=\hspace{0pt}(0)(1)+\hspace{0pt}(4)(0)=\hspace{0pt}0. Imagen: (2,\hspace{0pt}0).
+
+\subsection*{Vértice 3: (1,\hspace{0pt}1)}
+x′=\hspace{0pt}(2)(1)+\hspace{0pt}(0)(1)=\hspace{0pt}2; y′=\hspace{0pt}(0)(1)+\hspace{0pt}(4)(1)=\hspace{0pt}4. Imagen: (2,\hspace{0pt}4).
+
+\subsection*{Vértice 4: (0,\hspace{0pt}1)}
+x′=\hspace{0pt}(2)(0)+\hspace{0pt}(0)(1)=\hspace{0pt}0; y′=\hspace{0pt}(0)(0)+\hspace{0pt}(4)(1)=\hspace{0pt}4. Imagen: (0,\hspace{0pt}4).
+
+\subsection*{Interpretación geométrica}
+det(A)=\hspace{0pt}8. El área se multiplica por |det(A)|=\hspace{0pt}8. La orientación se conserva.
+
+\subsection*{Inciso (a)}
+Área original 1. det(A)=\hspace{0pt}8,\hspace{0pt} área imagen 8.
+
+\subsection*{Inciso (b)}
+B=\hspace{0pt}diag(1/2,\hspace{0pt}1/4). El área compuesta es |det(B)|·8=\hspace{0pt}1.
+
+\subsection*{Inciso (c)}
+La composición g∘f usa BA=\hspace{0pt}I,\hspace{0pt} y también AB=\hspace{0pt}I en este caso porque ambas matrices son diagonales. Se recupera el cuadrado original.
+
+\subsection*{Respuesta al ejercicio completo}
+Imagen: (0,\hspace{0pt} 0),\hspace{0pt} (2,\hspace{0pt} 0),\hspace{0pt} (2,\hspace{0pt} 4),\hspace{0pt} (0,\hspace{0pt} 4).
+\newpage
+
+\section*{2.3 / ML.3 · Cortes de la casa}
+ Transformar los vértices (0,\hspace{0pt} 0),\hspace{0pt} (2,\hspace{0pt} 0),\hspace{0pt} (2,\hspace{0pt} 2),\hspace{0pt} (1,\hspace{0pt} 3),\hspace{0pt} (0,\hspace{0pt} 2). Determine la imagen mediante la transformación f(v)=\hspace{0pt}Av y bosqueje el resultado.
+
+\subsection*{Datos y regla}
+ A=\hspace{0pt}
+\[\begin{bmatrix}1 & 1 \\ 0 & 1\end{bmatrix}\]
+. Para cada vértice v=\hspace{0pt}(x,\hspace{0pt}y),\hspace{0pt} f(v)=\hspace{0pt}Av. Se conserva el orden del contorno.
+
+\subsection*{Multiplicación general}
+x′=\hspace{0pt}(1)x+\hspace{0pt}(1)y; y′=\hspace{0pt}(0)x+\hspace{0pt}(1)y.
+
+\subsection*{Vértice 1: (0,\hspace{0pt}0)}
+x′=\hspace{0pt}(1)(0)+\hspace{0pt}(1)(0)=\hspace{0pt}0; y′=\hspace{0pt}(0)(0)+\hspace{0pt}(1)(0)=\hspace{0pt}0. Imagen: (0,\hspace{0pt}0).
+
+\subsection*{Vértice 2: (2,\hspace{0pt}0)}
+x′=\hspace{0pt}(1)(2)+\hspace{0pt}(1)(0)=\hspace{0pt}2; y′=\hspace{0pt}(0)(2)+\hspace{0pt}(1)(0)=\hspace{0pt}0. Imagen: (2,\hspace{0pt}0).
+
+\subsection*{Vértice 3: (2,\hspace{0pt}2)}
+x′=\hspace{0pt}(1)(2)+\hspace{0pt}(1)(2)=\hspace{0pt}4; y′=\hspace{0pt}(0)(2)+\hspace{0pt}(1)(2)=\hspace{0pt}2. Imagen: (4,\hspace{0pt}2).
+
+\subsection*{Vértice 4: (1,\hspace{0pt}3)}
+x′=\hspace{0pt}(1)(1)+\hspace{0pt}(1)(3)=\hspace{0pt}4; y′=\hspace{0pt}(0)(1)+\hspace{0pt}(1)(3)=\hspace{0pt}3. Imagen: (4,\hspace{0pt}3).
+
+\subsection*{Vértice 5: (0,\hspace{0pt}2)}
+x′=\hspace{0pt}(1)(0)+\hspace{0pt}(1)(2)=\hspace{0pt}2; y′=\hspace{0pt}(0)(0)+\hspace{0pt}(1)(2)=\hspace{0pt}2. Imagen: (2,\hspace{0pt}2).
+
+\subsection*{Interpretación geométrica}
+det(A)=\hspace{0pt}1. El área se multiplica por |det(A)|=\hspace{0pt}1. La orientación se conserva.
+
+\subsection*{Alcance de la figura}
+La rutina original matrixtrans no fue adjuntada. La casa del laboratorio es una figura didáctica de reemplazo con coordenadas visibles; su área 5 no se atribuye al objeto original del libro.
+
+\subsection*{Inciso (a)}
+Para la casa original de área H,\hspace{0pt} el corte k=\hspace{0pt}1 tiene determinante 1. Área imagen=\hspace{0pt}H.
+
+\subsection*{Inciso (b)}
+Con k=\hspace{0pt}0.5,\hspace{0pt} A=\hspace{0pt}
+\[\begin{bmatrix}1 & 0.5 \\ 0 & 1\end{bmatrix}\]
+. det(A)=\hspace{0pt}1,\hspace{0pt} área=\hspace{0pt}H.
+
+\subsection*{Inciso (c)}
+Con k=\hspace{0pt}2,\hspace{0pt} A=\hspace{0pt}
+\[\begin{bmatrix}1 & 2 \\ 0 & 1\end{bmatrix}\]
+. det(A)=\hspace{0pt}1,\hspace{0pt} área=\hspace{0pt}H. El corte conserva el área aunque la casa parezca más ancha. Falta el objeto original para un valor numérico de H.
+
+\subsection*{Respuesta al ejercicio completo}
+Datos pendientes: Falta figura original para área numérica. Con k=\hspace{0pt}2,\hspace{0pt} A=\hspace{0pt}
+\[\begin{bmatrix}1 & 2 \\ 0 & 1\end{bmatrix}\]
+. det(A)=\hspace{0pt}1,\hspace{0pt} área=\hspace{0pt}H. El corte conserva el área aunque la casa parezca más ancha. Falta el objeto original para un valor numérico de H.
+\newpage
+
+\section*{2.3 / ML.4 · Transformaciones de una flecha}
+ Transformar los vértices (−0.15,\hspace{0pt} 0),\hspace{0pt} (0.15,\hspace{0pt} 0),\hspace{0pt} (0.15,\hspace{0pt} 1),\hspace{0pt} (0.4,\hspace{0pt} 1),\hspace{0pt} (0,\hspace{0pt} 1.5),\hspace{0pt} (−0.4,\hspace{0pt} 1),\hspace{0pt} (−0.15,\hspace{0pt} 1). Determine la imagen mediante la transformación f(v)=\hspace{0pt}Av y bosqueje el resultado.
+
+\subsection*{Datos y regla}
+ A=\hspace{0pt}
+\[\begin{bmatrix}-1 & 0 \\ 0 & -1\end{bmatrix}\]
+. Para cada vértice v=\hspace{0pt}(x,\hspace{0pt}y),\hspace{0pt} f(v)=\hspace{0pt}Av. Se conserva el orden del contorno.
+
+\subsection*{Multiplicación general}
+x′=\hspace{0pt}(-1)x+\hspace{0pt}(0)y; y′=\hspace{0pt}(0)x+\hspace{0pt}(-1)y.
+
+\subsection*{Vértice 1: (-0.15,\hspace{0pt}0)}
+x′=\hspace{0pt}(-1)(-0.15)+\hspace{0pt}(0)(0)=\hspace{0pt}0.150000000000000; y′=\hspace{0pt}(0)(-0.15)+\hspace{0pt}(-1)(0)=\hspace{0pt}0. Imagen: (0.150000000000000,\hspace{0pt}0).
+
+\subsection*{Vértice 2: (0.15,\hspace{0pt}0)}
+x′=\hspace{0pt}(-1)(0.15)+\hspace{0pt}(0)(0)=\hspace{0pt}-0.150000000000000; y′=\hspace{0pt}(0)(0.15)+\hspace{0pt}(-1)(0)=\hspace{0pt}0. Imagen: (-0.150000000000000,\hspace{0pt}0).
+
+\subsection*{Vértice 3: (0.15,\hspace{0pt}1)}
+x′=\hspace{0pt}(-1)(0.15)+\hspace{0pt}(0)(1)=\hspace{0pt}-0.150000000000000; y′=\hspace{0pt}(0)(0.15)+\hspace{0pt}(-1)(1)=\hspace{0pt}-1. Imagen: (-0.150000000000000,\hspace{0pt}-1).
+
+\subsection*{Vértice 4: (0.4,\hspace{0pt}1)}
+x′=\hspace{0pt}(-1)(0.4)+\hspace{0pt}(0)(1)=\hspace{0pt}-0.400000000000000; y′=\hspace{0pt}(0)(0.4)+\hspace{0pt}(-1)(1)=\hspace{0pt}-1. Imagen: (-0.400000000000000,\hspace{0pt}-1).
+
+\subsection*{Vértice 5: (0,\hspace{0pt}1.5)}
+x′=\hspace{0pt}(-1)(0)+\hspace{0pt}(0)(1.5)=\hspace{0pt}0; y′=\hspace{0pt}(0)(0)+\hspace{0pt}(-1)(1.5)=\hspace{0pt}-1.50000000000000. Imagen: (0,\hspace{0pt}-1.50000000000000).
+
+\subsection*{Vértice 6: (-0.4,\hspace{0pt}1)}
+x′=\hspace{0pt}(-1)(-0.4)+\hspace{0pt}(0)(1)=\hspace{0pt}0.400000000000000; y′=\hspace{0pt}(0)(-0.4)+\hspace{0pt}(-1)(1)=\hspace{0pt}-1. Imagen: (0.400000000000000,\hspace{0pt}-1).
+
+\subsection*{Vértice 7: (-0.15,\hspace{0pt}1)}
+x′=\hspace{0pt}(-1)(-0.15)+\hspace{0pt}(0)(1)=\hspace{0pt}0.150000000000000; y′=\hspace{0pt}(0)(-0.15)+\hspace{0pt}(-1)(1)=\hspace{0pt}-1. Imagen: (0.150000000000000,\hspace{0pt}-1).
+
+\subsection*{Interpretación geométrica}
+det(A)=\hspace{0pt}1. El área se multiplica por |det(A)|=\hspace{0pt}1. La orientación se conserva.
+
+\subsection*{Inciso (a)}
+A=\hspace{0pt}−I: invierte la dirección y conserva la longitud.
+
+\subsection*{Inciso (b)}
+A=\hspace{0pt}(1/2)I conserva la dirección y reduce a la mitad todas las longitudes.
+
+\subsection*{Inciso (c)}
+La matriz 
+\[\begin{bmatrix}\cos{\left(\frac{\pi}{4} \right)} & \sin{\left(\frac{\pi}{4} \right)} \\ - \sin{\left(\frac{\pi}{4} \right)} & \cos{\left(\frac{\pi}{4} \right)}\end{bmatrix}\]
+ rota −45°. Si la flecha original es vertical hacia arriba,\hspace{0pt} la dirección final es +\hspace{0pt}45° respecto del eje x.
+
+\subsection*{Inciso (d)}
+Si el extremo original es (u,\hspace{0pt}v),\hspace{0pt} su imagen es ((u+\hspace{0pt}v)/√2,\hspace{0pt}(v−u)/√2). Para extremo (0,\hspace{0pt}L),\hspace{0pt} resulta (L/√2,\hspace{0pt}L/√2). Falta la figura de la rutina original para fijar L; el laboratorio usa L=\hspace{0pt}1.5 como reemplazo explícito.
+
+\subsection*{Respuesta al ejercicio completo}
+Datos pendientes: Extremo original expresado en función de L. Si el extremo original es (u,\hspace{0pt}v),\hspace{0pt} su imagen es ((u+\hspace{0pt}v)/√2,\hspace{0pt}(v−u)/√2). Para extremo (0,\hspace{0pt}L),\hspace{0pt} resulta (L/√2,\hspace{0pt}L/√2). Falta la figura de la rutina original para fijar L; el laboratorio usa L=\hspace{0pt}1.5 como reemplazo explícito.
+\newpage
+
+\section*{2.3 / ML.5 · Rotación y reflexión no conmutan}
+ Transformar los vértices (−2,\hspace{0pt} 0),\hspace{0pt} (2,\hspace{0pt} 0),\hspace{0pt} (0,\hspace{0pt} 2). Determine la imagen mediante la transformación f(v)=\hspace{0pt}Av y bosqueje el resultado.
+
+\subsection*{Datos y regla}
+ A=\hspace{0pt}
+\[\begin{bmatrix}\frac{\left(-1\right) \sqrt{2}}{2} & \frac{\sqrt{2}}{2} \\ \frac{\sqrt{2}}{2} & \frac{\sqrt{2}}{2}\end{bmatrix}\]
+. Para cada vértice v=\hspace{0pt}(x,\hspace{0pt}y),\hspace{0pt} f(v)=\hspace{0pt}Av. Se conserva el orden del contorno.
+
+\subsection*{Multiplicación general}
+x′=\hspace{0pt}(-sqrt(2)/2)x+\hspace{0pt}(sqrt(2)/2)y; y′=\hspace{0pt}(sqrt(2)/2)x+\hspace{0pt}(sqrt(2)/2)y.
+
+\subsection*{Vértice 1: (-2,\hspace{0pt}0)}
+x′=\hspace{0pt}(-sqrt(2)/2)(-2)+\hspace{0pt}(sqrt(2)/2)(0)=\hspace{0pt}sqrt(2); y′=\hspace{0pt}(sqrt(2)/2)(-2)+\hspace{0pt}(sqrt(2)/2)(0)=\hspace{0pt}-sqrt(2). Imagen: (sqrt(2),\hspace{0pt}-sqrt(2)).
+
+\subsection*{Vértice 2: (2,\hspace{0pt}0)}
+x′=\hspace{0pt}(-sqrt(2)/2)(2)+\hspace{0pt}(sqrt(2)/2)(0)=\hspace{0pt}-sqrt(2); y′=\hspace{0pt}(sqrt(2)/2)(2)+\hspace{0pt}(sqrt(2)/2)(0)=\hspace{0pt}sqrt(2). Imagen: (-sqrt(2),\hspace{0pt}sqrt(2)).
+
+\subsection*{Vértice 3: (0,\hspace{0pt}2)}
+x′=\hspace{0pt}(-sqrt(2)/2)(0)+\hspace{0pt}(sqrt(2)/2)(2)=\hspace{0pt}sqrt(2); y′=\hspace{0pt}(sqrt(2)/2)(0)+\hspace{0pt}(sqrt(2)/2)(2)=\hspace{0pt}sqrt(2). Imagen: (sqrt(2),\hspace{0pt}sqrt(2)).
+
+\subsection*{Interpretación geométrica}
+det(A)=\hspace{0pt}-1. El área se multiplica por |det(A)|=\hspace{0pt}1. La orientación se invierte.
+
+\subsection*{Inciso (a)}
+Primero A=\hspace{0pt}R(45°),\hspace{0pt} después B=\hspace{0pt}Fᵧ. Matriz final BA=\hspace{0pt}
+\[\begin{bmatrix}\frac{\left(-1\right) \sqrt{2}}{2} & \frac{\sqrt{2}}{2} \\ \frac{\sqrt{2}}{2} & \frac{\sqrt{2}}{2}\end{bmatrix}\]
+.
+
+\subsection*{Inciso (b)}
+Orden inverso AB=\hspace{0pt}
+\[\begin{bmatrix}\frac{\left(-1\right) \sqrt{2}}{2} & \frac{\left(-1\right) \sqrt{2}}{2} \\ \frac{\left(-1\right) \sqrt{2}}{2} & \frac{\sqrt{2}}{2}\end{bmatrix}\]
+. Aplicadas a (1,\hspace{0pt}0): BA da (−q,\hspace{0pt}q),\hspace{0pt} AB da (−q,\hspace{0pt}−q),\hspace{0pt} q=\hspace{0pt}√2/2. Por tanto BA≠AB. La identidad matricial vale para el triángulo de la rutina cualquiera que sean sus vértices.
+
+\subsection*{Respuesta al ejercicio completo}
+Coordenadas aproximadas (las expresiones exactas aparecen en el desarrollo). BA: (1.414214,\hspace{0pt} -1.414214),\hspace{0pt} (-1.414214,\hspace{0pt} 1.414214),\hspace{0pt} (1.414214,\hspace{0pt} 1.414214). AB: (1.414214,\hspace{0pt} 1.414214),\hspace{0pt} (-1.414214,\hspace{0pt} -1.414214),\hspace{0pt} (-1.414214,\hspace{0pt} 1.414214).
+\newpage
+
+\section*{2.3 / ML.6 · Paralelogramo objetivo}
+Elegir una composición que lleve el paralelogramo de planelt a la figura objetivo. Determine la imagen mediante la transformación f(v)=\hspace{0pt}Av y bosqueje el resultado.
+
+\subsection*{Datos visibles}
+El objetivo tiene vértices (0,\hspace{0pt}0),\hspace{0pt}(−3,\hspace{0pt}−1),\hspace{0pt}(−4,\hspace{0pt}−3),\hspace{0pt}(−1,\hspace{0pt}−2),\hspace{0pt} leídos de la cuadrícula. El paralelogramo original de planelt no aparece en la captura.
+
+\subsection*{Método exacto general}
+Sean u,\hspace{0pt}v los lados adyacentes del original desde el origen y U=\hspace{0pt}[u v],\hspace{0pt} con det(U)≠0. Tomamos p=\hspace{0pt}(−3,\hspace{0pt}−1),\hspace{0pt} q=\hspace{0pt}(−1,\hspace{0pt}−2). La matriz necesaria es A=\hspace{0pt}[p q]U⁻¹.
+
+\subsection*{Comprobación}
+Au=\hspace{0pt}p; Av=\hspace{0pt}q; A(u+\hspace{0pt}v)=\hspace{0pt}p+\hspace{0pt}q=\hspace{0pt}(−4,\hspace{0pt}−3); A0=\hspace{0pt}0. Esto produce los cuatro vértices objetivo.
+
+\subsection*{Laboratorio de reemplazo}
+Se usa como entrada el cuadrado unitario U=\hspace{0pt}I,\hspace{0pt} y A=\hspace{0pt}
+\[\begin{bmatrix}-3 & -1 \\ -1 & -2\end{bmatrix}\]
+. Una composición posible: primero un corte horizontal H=\hspace{0pt}
+\[\begin{bmatrix}1 & 1 \cdot \frac{1}{3} \\ 0 & 1\end{bmatrix}\]
+,\hspace{0pt} luego D=\hspace{0pt}diag(−3,\hspace{0pt}−5/3),\hspace{0pt} luego un corte vertical K=\hspace{0pt}
+\[\begin{bmatrix}1 & 0 \\ 1 \cdot \frac{1}{3} & 1\end{bmatrix}\]
+. KDH=\hspace{0pt}A.
+
+\subsection*{Dato necesario}
+Para dar la composición numérica del ejercicio original se necesitan los vértices del paralelogramo de planelt. El caso U=\hspace{0pt}I es una demostración del método,\hspace{0pt} no la solución numérica de ese objeto.
+
+\subsection*{Respuesta al ejercicio completo}
+Datos pendientes: Faltan vértices originales de planelt. Para dar la composición numérica del ejercicio original se necesitan los vértices del paralelogramo de planelt. El caso U=\hspace{0pt}I es una demostración del método,\hspace{0pt} no la solución numérica de ese objeto.
+\newpage
+\end{document}
